@@ -1,0 +1,2896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vehicula</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f13;
+    --surface: #16181f;
+    --surface2: #1e2129;
+    --surface3: #252933;
+    --border: #2e3240;
+    --accent: #e8c547;
+    --accent2: #4fc3a1;
+    --accent3: #e06b5a;
+    --text: #e8eaf0;
+    --text2: #8b90a0;
+    --text3: #5a5f70;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    z-index: 10;
+  }
+
+  .sidebar-logo {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--text);
+    line-height: 1.1;
+  }
+
+  .logo-text span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .sidebar-nav {
+    padding: 16px 12px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .nav-section {
+    margin-bottom: 24px;
+  }
+
+  .nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text3);
+    padding: 0 12px;
+    margin-bottom: 6px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text2);
+    transition: all 0.15s;
+    position: relative;
+    user-select: none;
+  }
+
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+
+  .nav-item.active {
+    background: rgba(232, 197, 71, 0.12);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px; bottom: 6px;
+    width: 3px;
+    background: var(--accent);
+    border-radius: 0 3px 3px 0;
+  }
+
+  .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+
+  .nav-badge {
+    margin-left: auto;
+    background: var(--accent3);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 20px;
+  }
+
+  .sidebar-footer {
+    padding: 16px 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .user-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .user-card:hover { background: var(--surface2); }
+
+  .avatar {
+    width: 34px; height: 34px;
+    background: linear-gradient(135deg, #4fc3a1, #3a9b7d);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .user-info { flex: 1; min-width: 0; }
+  .user-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .user-role { font-size: 11px; color: var(--text3); }
+
+  /* MAIN */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .topbar {
+    height: 64px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .topbar-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    flex: 1;
+  }
+
+  .topbar-title small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--text3);
+    font-weight: 400;
+    display: block;
+    margin-top: -2px;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    width: 240px;
+  }
+
+  .search-box input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    width: 100%;
+  }
+  .search-box input::placeholder { color: var(--text3); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0e0f13;
+  }
+  .btn-primary:hover { background: #f0d060; transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text2);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { background: var(--surface2); color: var(--text); }
+
+  .btn-danger {
+    background: rgba(224, 107, 90, 0.15);
+    color: var(--accent3);
+    border: 1px solid rgba(224, 107, 90, 0.3);
+  }
+  .btn-danger:hover { background: rgba(224, 107, 90, 0.25); }
+
+  /* CONTENT */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px;
+  }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; animation: fadeIn 0.2s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* DASHBOARD */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    border-radius: 0 0 0 60px;
+    opacity: 0.08;
+  }
+
+  .stat-card.yellow::after { background: var(--accent); }
+  .stat-card.green::after { background: var(--accent2); }
+  .stat-card.red::after { background: var(--accent3); }
+  .stat-card.blue::after { background: #60a0e0; }
+
+  .stat-icon {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .stat-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text3);
+    font-weight: 500;
+  }
+
+  .stat-change {
+    font-size: 11px;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .stat-change.up { color: var(--accent2); }
+  .stat-change.down { color: var(--accent3); }
+
+  /* GRID LAYOUT */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .card-action {
+    font-size: 12px;
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .card-action:hover { text-decoration: underline; }
+
+  /* VEHICLE LIST */
+  .vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .vehicle-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .vehicle-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(232,197,71,0.1);
+  }
+
+  .vehicle-card-img {
+    height: 130px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .vehicle-status {
+    position: absolute;
+    top: 10px; right: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+
+  .status-active { background: rgba(79,195,161,0.2); color: var(--accent2); }
+  .status-repair { background: rgba(232,197,71,0.2); color: var(--accent); }
+  .status-off { background: rgba(224,107,90,0.2); color: var(--accent3); }
+
+  .vehicle-card-body { padding: 14px 16px; }
+
+  .vehicle-plate {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+
+  .vehicle-name {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .vehicle-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  .vehicle-meta-item { display: flex; align-items: center; gap: 4px; }
+
+  .vehicle-progress {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 6px;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--surface3);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  .progress-fill.green { background: var(--accent2); }
+  .progress-fill.yellow { background: var(--accent); }
+  .progress-fill.red { background: var(--accent3); }
+
+  /* MAINTENANCE LIST */
+  .maintenance-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .maintenance-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .maintenance-item:hover { border-color: var(--border); background: var(--surface3); }
+
+  .maint-priority {
+    width: 4px;
+    height: 40px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .priority-high { background: var(--accent3); }
+  .priority-medium { background: var(--accent); }
+  .priority-low { background: var(--accent2); }
+
+  .maint-icon {
+    width: 36px; height: 36px;
+    background: var(--surface3);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .maint-info { flex: 1; min-width: 0; }
+
+  .maint-title {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .maint-sub {
+    font-size: 11px;
+    color: var(--text3);
+    display: flex;
+    gap: 10px;
+  }
+
+  .maint-date {
+    font-size: 12px;
+    font-weight: 500;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .maint-date.overdue { color: var(--accent3); }
+  .maint-date.soon { color: var(--accent); }
+  .maint-date.ok { color: var(--accent2); }
+
+  .maint-status-badge {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .data-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text3);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table td {
+    padding: 12px 14px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* DETAIL VIEW */
+  .vehicle-detail-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .vehicle-detail-img {
+    width: 100px; height: 80px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+  }
+
+  .vehicle-detail-info { flex: 1; }
+
+  .detail-plate {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .detail-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .detail-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text2);
+  }
+
+  .vehicle-detail-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: right;
+  }
+
+  .detail-stat-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--text);
+  }
+
+  .detail-stat-label { font-size: 11px; color: var(--text3); }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px;
+    margin-bottom: 20px;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 8px;
+    color: var(--text2);
+    transition: all 0.15s;
+  }
+
+  .tab.active {
+    background: var(--surface3);
+    color: var(--text);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.15s ease; }
+
+  /* INFO GRID */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .info-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+
+  .info-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+  .info-value { font-size: 14px; color: var(--text); font-weight: 500; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 560px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: slideUp 0.2s ease;
+  }
+
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+  .modal-header {
+    padding: 22px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+  }
+
+  .modal-close {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text2);
+    font-size: 16px;
+    transition: all 0.15s;
+  }
+  .modal-close:hover { background: var(--surface3); color: var(--text); }
+
+  .modal-body { padding: 20px 24px; }
+  .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  /* FORM */
+  .form-group { margin-bottom: 16px; }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text2);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .form-control {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .form-control:focus { border-color: var(--accent); }
+  .form-control::placeholder { color: var(--text3); }
+
+  select.form-control { cursor: pointer; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 28px; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -24px; top: 4px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    flex-shrink: 0;
+  }
+
+  .timeline-content {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+
+  .timeline-date {
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .timeline-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+
+  .timeline-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  .timeline-meta {
+    display: flex;
+    gap: 14px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  /* CHART */
+  .chart-container {
+    position: relative;
+    height: 160px;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 0 4px;
+  }
+
+  .chart-bar-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .chart-bar {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.5s ease, opacity 0.3s ease;
+    cursor: pointer;
+  }
+
+  .chart-bar:hover { opacity: 0.8; }
+
+  .chart-label {
+    font-size: 10px;
+    color: var(--text3);
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  /* NOTIFICATION */
+  .notif {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    border-left: 3px solid transparent;
+  }
+
+  .notif.warning { background: rgba(232,197,71,0.08); border-color: var(--accent); }
+  .notif.error { background: rgba(224,107,90,0.08); border-color: var(--accent3); }
+  .notif.success { background: rgba(79,195,161,0.08); border-color: var(--accent2); }
+
+  .notif-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .notif-text { font-size: 12px; line-height: 1.5; color: var(--text2); }
+  .notif-text strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 2px; }
+
+  /* UPLOAD ZONE */
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .upload-zone:hover { border-color: var(--accent); background: rgba(232,197,71,0.04); }
+
+  .upload-icon { font-size: 32px; margin-bottom: 12px; opacity: 0.5; }
+  .upload-text { font-size: 14px; color: var(--text2); }
+  .upload-text span { color: var(--accent); }
+
+  /* CHECKLIST */
+  .checklist { display: flex; flex-direction: column; gap: 8px; }
+
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .checklist-item:hover { background: var(--surface3); }
+
+  .check-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    font-size: 11px;
+    color: transparent;
+  }
+
+  .checklist-item.checked .check-box {
+    background: var(--accent2);
+    border-color: var(--accent2);
+    color: white;
+  }
+
+  .check-label { font-size: 13px; }
+  .checklist-item.checked .check-label { text-decoration: line-through; color: var(--text3); }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text3);
+  }
+
+  .empty-icon { font-size: 48px; opacity: 0.3; margin-bottom: 12px; }
+  .empty-text { font-size: 14px; }
+
+  /* PHOTO GRID */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .photo-item {
+    aspect-ratio: 1;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .photo-item:hover { border-color: var(--accent); }
+
+  .photo-item .photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 18px;
+  }
+
+  .photo-item:hover .photo-overlay { opacity: 1; }
+
+  /* CALENDAR */
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+
+  .cal-header {
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text3);
+    padding: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    gap: 2px;
+    padding: 4px;
+    transition: background 0.15s;
+    position: relative;
+  }
+
+  .cal-day:hover { background: var(--surface3); }
+  .cal-day.today { background: rgba(232,197,71,0.12); color: var(--accent); font-weight: 600; }
+  .cal-day.other-month { color: var(--text3); }
+  .cal-day.has-event::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .cal-day.event-repair::after { background: var(--accent3); }
+  .cal-day.event-ct::after { background: #60a0e0; }
+
+  /* VEHICLE FILTER BAR */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .filter-bar select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s;
+    min-width: 200px;
+  }
+  .filter-bar select:focus { border-color: var(--accent); }
+
+  .filter-bar-label {
+    font-size: 12px;
+    color: var(--text3);
+    font-weight: 500;
+  }
+
+  .toggle-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    padding: 8px 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .toggle-group:hover { background: var(--surface3); color: var(--text); }
+  .toggle-group.active { background: rgba(232,197,71,0.12); color: var(--accent); border-color: rgba(232,197,71,0.3); }
+
+  /* GROUP HEADERS */
+  .group-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+  .group-header .group-plate {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+  .group-header .group-count {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text3);
+  }
+  .group-block { margin-bottom: 16px; }
+
+  /* UPLOAD MODAL */
+  .upload-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .upload-modal-overlay.open { display: flex; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+  /* ALERT BANNER */
+  .alert-banner {
+    background: rgba(224,107,90,0.1);
+    border: 1px solid rgba(224,107,90,0.3);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--accent3);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .filter-chip {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    background: var(--surface2);
+    transition: all 0.15s;
+  }
+
+  .filter-chip.active, .filter-chip:hover {
+    background: var(--accent);
+    color: #0e0f13;
+    border-color: var(--accent);
+  }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* COST STATS */
+  .cost-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .cost-row:last-child { border-bottom: none; }
+  .cost-label { color: var(--text2); }
+  .cost-value { font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+  .cost-value.positive { color: var(--accent3); }
+
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-icon">🚗</div>
+      <div class="logo-text">Vehicula<span>Fleet & Maintenance</span></div>
+    </div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-label">Navigation</div>
+      <div class="nav-item active" onclick="showPage('dashboard')">
+        <span class="nav-icon">📊</span> Dashboard
+      </div>
+      <div class="nav-item" onclick="showPage('vehicles')">
+        <span class="nav-icon">🚗</span> Vehicles
+      </div>
+      <div class="nav-item" onclick="showPage('maintenance')">
+        <span class="nav-icon">🔧</span> Maintenance
+        <span class="nav-badge">3</span>
+      </div>
+      <div class="nav-item" onclick="showPage('calendar')">
+        <span class="nav-icon">📅</span> Calendar
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Management</div>
+      <div class="nav-item" onclick="showPage('documents')">
+        <span class="nav-icon">📁</span> Documents & Manuals
+      </div>
+      <div class="nav-item" onclick="showPage('photos')">
+        <span class="nav-icon">📷</span> Photos
+      </div>
+      <div class="nav-item" onclick="showPage('costs')">
+        <span class="nav-icon">💶</span> Costs & Budget
+      </div>
+      <div class="nav-item" onclick="showPage('reports')">
+        <span class="nav-icon">📈</span> Reports
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Administration</div>
+      <div class="nav-item" onclick="showPage('users')">
+        <span class="nav-icon">👥</span> Users
+      </div>
+      <div class="nav-item" onclick="showPage('settings')">
+        <span class="nav-icon">⚙️</span> Settings
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="avatar">MA</div>
+      <div class="user-info">
+        <div class="user-name">Martin A.</div>
+        <div class="user-role">Administrator</div>
+      </div>
+      <span style="color:var(--text3);font-size:14px;">⋮</span>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="page-title">
+      Dashboard
+      <small id="page-sub">Fleet overview</small>
+    </div>
+    <div class="search-box">
+      <span style="color:var(--text3);font-size:14px;">🔍</span>
+      <input type="text" placeholder="Search for a vehicle...">
+    </div>
+    <button class="btn btn-ghost" onclick="showPage('calendar')">📅 May 2025</button>
+    <button class="btn btn-primary" onclick="openModal('modal-add-vehicle')">＋ Add</button>
+    <div style="width:34px;height:34px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;position:relative;">
+      🔔
+      <span style="position:absolute;top:5px;right:5px;width:8px;height:8px;background:var(--accent3);border-radius:50%;border:2px solid var(--surface);"></span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- PAGE: DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="alert-banner">
+        ⚠️ <strong>3 overdue maintenances</strong> — Some vehicles require immediate attention.
+        <a href="#" onclick="showPage('maintenance')" style="margin-left:auto;color:var(--accent3);font-size:12px;font-weight:600;text-decoration:none;">View →</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card yellow">
+          <div class="stat-icon">🚗</div>
+          <div class="stat-value">12</div>
+          <div class="stat-label">Active vehicles</div>
+          <div class="stat-change up">↑ +2 this month</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-icon">🔧</div>
+          <div class="stat-value">3</div>
+          <div class="stat-label">In maintenance</div>
+          <div class="stat-change down">↑ +1 this week</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value">8</div>
+          <div class="stat-label">Maintenances this month</div>
+          <div class="stat-change up">↑ 2 upcoming</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-icon">💶</div>
+          <div class="stat-value">4 280€</div>
+          <div class="stat-label">Costs this quarter</div>
+          <div class="stat-change down">↓ -12% vs Q1</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Upcoming maintenance</div>
+            <a class="card-action" href="#" onclick="showPage('maintenance')">View all →</a>
+          </div>
+          <div class="maintenance-list">
+            <div class="maintenance-item">
+              <div class="maint-priority priority-high"></div>
+              <div class="maint-icon">🛢️</div>
+              <div class="maint-info">
+                <div class="maint-title">Oil change</div>
+                <div class="maint-sub"><span>🚗 Peugeot 308 · AB-123-CD</span></div>
+              </div>
+              <div class="maint-date overdue">Overdue</div>
+            </div>
+            <div class="maintenance-item">
+              <div class="maint-priority priority-medium"></div>
+              <div class="maint-icon">🔍</div>
+              <div class="maint-info">
+                <div class="maint-title">Vehicle inspection</div>
+                <div class="maint-sub"><span>🚐 Renault Trafic · XY-456-ZA</span></div>
+              </div>
+              <div class="maint-date soon">In 12d</div>
+            </div>
+            <div class="maintenance-item">
+              <div class="maint-priority priority-low"></div>
+              <div class="maint-icon">🔋</div>
+              <div class="maint-info">
+                <div class="maint-title">Battery replacement</div>
+                <div class="maint-sub"><span>🚗 Citroën C3 · LM-789-NP</span></div>
+              </div>
+              <div class="maint-date ok">In 30d</div>
+            </div>
+            <div class="maintenance-item">
+              <div class="maint-priority priority-high"></div>
+              <div class="maint-icon">🛞</div>
+              <div class="maint-info">
+                <div class="maint-title">Front tire replacement</div>
+                <div class="maint-sub"><span>🚗 Ford Focus · QR-321-ST</span></div>
+              </div>
+              <div class="maint-date overdue">Overdue</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Costs — Last 6 months</div>
+          </div>
+          <div class="chart-container" id="chart-costs">
+          </div>
+          <div style="display:flex;gap:16px;margin-top:12px;font-size:11px;">
+            <span style="color:var(--text3)">⬛ Preventive maintenance</span>
+            <span style="color:var(--text3)">⬛ Repairs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Recent alerts</div>
+          </div>
+          <div class="notif error">
+            <span class="notif-icon">🔴</span>
+            <div class="notif-text">
+              <strong>Overdue oil change — AB-123-CD</strong>
+              The Peugeot 308 has exceeded the 15,000 km threshold without an oil change.
+            </div>
+          </div>
+          <div class="notif warning">
+            <span class="notif-icon">🟡</span>
+            <div class="notif-text">
+              <strong>Vehicle inspection in 12 days — XY-456-ZA</strong>
+              Renault Trafic: inspection to be scheduled before June 12, 2025.
+            </div>
+          </div>
+          <div class="notif warning">
+            <span class="notif-icon">🟡</span>
+            <div class="notif-text">
+              <strong>Insurance expires in 25 days — LM-789-NP</strong>
+              Renew the AXA contract before June 25, 2025.
+            </div>
+          </div>
+          <div class="notif success">
+            <span class="notif-icon">🟢</span>
+            <div class="notif-text">
+              <strong>Service completed — EF-654-GH</strong>
+              Toyota Yaris: 40,000 km service completed yesterday.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Recent activity</div>
+          </div>
+          <div class="timeline" style="max-height:240px;overflow-y:auto;">
+            <div class="timeline-item">
+              <div class="timeline-dot" style="background:var(--accent2)"></div>
+              <div class="timeline-content">
+                <div class="timeline-date">Today, 09:15</div>
+                <div class="timeline-title">Full service completed</div>
+                <div class="timeline-desc">Toyota Yaris · 40,000 km — By J. Durand</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" style="background:var(--accent)"></div>
+              <div class="timeline-content">
+                <div class="timeline-date">Yesterday, 14:30</div>
+                <div class="timeline-title">Issue reported</div>
+                <div class="timeline-desc">Citroën Berlingo: Engine warning light on — By C. Martin</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" style="background:var(--accent3)"></div>
+              <div class="timeline-content">
+                <div class="timeline-date">May 22, 11:00</div>
+                <div class="timeline-title">Vehicle added</div>
+                <div class="timeline-desc">Renault Kangoo · UV-111-WX added to fleet</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: VEHICLES -->
+    <div class="page" id="page-vehicles">
+      <div class="section-header">
+        <div class="section-title">Vehicles <span style="font-family:'DM Sans';font-size:14px;color:var(--text3);font-weight:400;">(15)</span></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost">⊞ Grid</button>
+          <button class="btn btn-ghost">☰ List</button>
+          <button class="btn btn-primary" onclick="openModal('modal-add-vehicle')">＋ Add a vehicle</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <span style="font-size:12px;color:var(--text3);margin-right:4px;">Filter:</span>
+        <div class="filter-chip active">All (15)</div>
+        <div class="filter-chip">Active (12)</div>
+        <div class="filter-chip">In repair (2)</div>
+        <div class="filter-chip">Out of service (1)</div>
+        <div class="filter-chip">🚗 Cars</div>
+        <div class="filter-chip">🚐 Vans</div>
+        <div class="filter-chip">🏍️ Motorcycles</div>
+      </div>
+
+      <div class="vehicle-grid">
+        <div class="vehicle-card" onclick="showVehicleDetail()">
+          <div class="vehicle-card-img">🚗<span class="vehicle-status status-active">Active</span></div>
+          <div class="vehicle-card-body">
+            <div class="vehicle-plate">AB-123-CD</div>
+            <div class="vehicle-name">Peugeot 308 SW</div>
+            <div class="vehicle-meta">
+              <div class="vehicle-meta-item">📅 2021</div>
+              <div class="vehicle-meta-item">⛽ Diesel</div>
+              <div class="vehicle-meta-item">📍 Lyon</div>
+            </div>
+            <div class="vehicle-progress">
+              <div class="progress-label"><span>Oil change</span><span style="color:var(--accent3)">⚠ Overdue</span></div>
+              <div class="progress-bar"><div class="progress-fill red" style="width:105%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-card-img">🚐<span class="vehicle-status status-active">Active</span></div>
+          <div class="vehicle-card-body">
+            <div class="vehicle-plate">XY-456-ZA</div>
+            <div class="vehicle-name">Renault Trafic L1H1</div>
+            <div class="vehicle-meta">
+              <div class="vehicle-meta-item">📅 2020</div>
+              <div class="vehicle-meta-item">⛽ Diesel</div>
+              <div class="vehicle-meta-item">📍 Grenoble</div>
+            </div>
+            <div class="vehicle-progress">
+              <div class="progress-label"><span>Next inspection</span><span style="color:var(--accent)">12d</span></div>
+              <div class="progress-bar"><div class="progress-fill yellow" style="width:88%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-card-img">🚗<span class="vehicle-status status-repair">In repair</span></div>
+          <div class="vehicle-card-body">
+            <div class="vehicle-plate">LM-789-NP</div>
+            <div class="vehicle-name">Citroën C3 Feel</div>
+            <div class="vehicle-meta">
+              <div class="vehicle-meta-item">📅 2022</div>
+              <div class="vehicle-meta-item">⚡ Electric</div>
+              <div class="vehicle-meta-item">📍 Lyon</div>
+            </div>
+            <div class="vehicle-progress">
+              <div class="progress-label"><span>Service</span><span style="color:var(--accent2)">Up to date</span></div>
+              <div class="progress-bar"><div class="progress-fill green" style="width:40%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-card-img">🚗<span class="vehicle-status status-active">Active</span></div>
+          <div class="vehicle-card-body">
+            <div class="vehicle-plate">EF-654-GH</div>
+            <div class="vehicle-name">Toyota Yaris GR Sport</div>
+            <div class="vehicle-meta">
+              <div class="vehicle-meta-item">📅 2023</div>
+              <div class="vehicle-meta-item">⛽ Hybride</div>
+              <div class="vehicle-meta-item">📍 Lyon</div>
+            </div>
+            <div class="vehicle-progress">
+              <div class="progress-label"><span>Oil change</span><span style="color:var(--accent2)">Up to date</span></div>
+              <div class="progress-bar"><div class="progress-fill green" style="width:25%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-card-img">🚙<span class="vehicle-status status-active">Active</span></div>
+          <div class="vehicle-card-body">
+            <div class="vehicle-plate">QR-321-ST</div>
+            <div class="vehicle-name">Ford Focus Active</div>
+            <div class="vehicle-meta">
+              <div class="vehicle-meta-item">📅 2019</div>
+              <div class="vehicle-meta-item">⛽ Essence</div>
+              <div class="vehicle-meta-item">📍 Lyon</div>
+            </div>
+            <div class="vehicle-progress">
+              <div class="progress-label"><span>Tires</span><span style="color:var(--accent3)">⚠ To replace</span></div>
+              <div class="progress-bar"><div class="progress-fill red" style="width:95%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-card-img">🏍️<span class="vehicle-status status-active">Active</span></div>
+          <div class="vehicle-card-body">
+            <div class="vehicle-plate">UV-111-WX</div>
+            <div class="vehicle-name">Honda CB500F</div>
+            <div class="vehicle-meta">
+              <div class="vehicle-meta-item">📅 2022</div>
+              <div class="vehicle-meta-item">⛽ Essence</div>
+              <div class="vehicle-meta-item">📍 Lyon</div>
+            </div>
+            <div class="vehicle-progress">
+              <div class="progress-label"><span>Service</span><span style="color:var(--accent2)">Up to date</span></div>
+              <div class="progress-bar"><div class="progress-fill green" style="width:55%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: VEHICLE DETAIL -->
+    <div class="page" id="page-vehicle-detail">
+      <button class="btn btn-ghost" onclick="showPage('vehicles')" style="margin-bottom:16px;">← Back to vehicles</button>
+
+      <div class="vehicle-detail-header">
+        <div class="vehicle-detail-img">🚗</div>
+        <div class="vehicle-detail-info">
+          <div class="detail-plate">AB-123-CD</div>
+          <div class="detail-title">Peugeot 308 SW</div>
+          <div class="detail-tags">
+            <span class="tag status-active">🟢 Active</span>
+            <span class="tag">🚗 Car</span>
+            <span class="tag">⛽ Diesel</span>
+            <span class="tag">📅 2021</span>
+            <span class="tag">👤 Commercial Dept.</span>
+          </div>
+        </div>
+        <div class="vehicle-detail-stats">
+          <div>
+            <div class="detail-stat-value mono">87 432 km</div>
+            <div class="detail-stat-label">Current mileage</div>
+          </div>
+          <div>
+            <div class="detail-stat-value mono" style="color:var(--accent3)">⚠ Oil change</div>
+            <div class="detail-stat-label">Urgent maintenance</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button class="btn btn-primary" onclick="openModal('modal-add-maintenance')">+ Maintenance</button>
+            <button class="btn btn-ghost" onclick="openModal('modal-report-issue')">⚠ Report</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab('tab-info', this)">ℹ Information</div>
+        <div class="tab" onclick="switchTab('tab-history', this)">📋 History</div>
+        <div class="tab" onclick="switchTab('tab-maintenance', this)">🔧 Maintenance</div>
+        <div class="tab" onclick="switchTab('tab-photos', this)">📷 Photos</div>
+        <div class="tab" onclick="switchTab('tab-docs', this)">📁 Documents</div>
+        <div class="tab" onclick="switchTab('tab-costs-detail', this)">💶 Costs</div>
+      </div>
+
+      <!-- Tab: Info -->
+      <div class="tab-content active" id="tab-info">
+        <div class="info-grid">
+          <div class="info-item"><div class="info-label">License plate</div><div class="info-value mono">AB-123-CD</div></div>
+          <div class="info-item"><div class="info-label">Make / Model</div><div class="info-value">Peugeot 308 SW</div></div>
+          <div class="info-item"><div class="info-label">Year</div><div class="info-value">2021</div></div>
+          <div class="info-item"><div class="info-label">Type</div><div class="info-value">Station wagon</div></div>
+          <div class="info-item"><div class="info-label">Fuel type</div><div class="info-value">Diesel</div></div>
+          <div class="info-item"><div class="info-label">Mileage</div><div class="info-value mono">87 432 km</div></div>
+          <div class="info-item"><div class="info-label">VIN</div><div class="info-value mono" style="font-size:12px;">VF3LCBHYBHS123456</div></div>
+          <div class="info-item"><div class="info-label">Color</div><div class="info-value">Platinum Grey</div></div>
+          <div class="info-item"><div class="info-label">Acquisition date</div><div class="info-value">March 15, 2021</div></div>
+          <div class="info-item"><div class="info-label">Owner</div><div class="info-value">Commercial Dept.</div></div>
+          <div class="info-item"><div class="info-label">Location</div><div class="info-value">Parking A — Lyon</div></div>
+          <div class="info-item"><div class="info-label">Avg. consumption</div><div class="info-value">5,8 L/100km</div></div>
+          <div class="info-item"><div class="info-label">Insurance</div><div class="info-value">AXA · N°78901234</div></div>
+          <div class="info-item"><div class="info-label">Insurance expiry</div><div class="info-value" style="color:var(--accent)">June 25, 2025 ⚠</div></div>
+          <div class="info-item"><div class="info-label">Purchase value</div><div class="info-value mono">24 900 €</div></div>
+        </div>
+      </div>
+
+      <!-- Tab: History -->
+      <div class="tab-content" id="tab-history">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--accent3)"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">May 23, 2025 · 87,432 km</div>
+              <div class="timeline-title">⚠ Alert: overdue oil change</div>
+              <div class="timeline-desc">The 15,000 km threshold without an oil change has been reached. Urgent action required.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--accent2)"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">March 10, 2025 · 82,100 km</div>
+              <div class="timeline-title">✅ 80,000 km service</div>
+              <div class="timeline-desc">Full service completed. Air and cabin filters replaced, brakes checked.</div>
+              <div class="timeline-meta">
+                <span>💶 380 €</span>
+                <span>👤 Garage Dupont</span>
+                <span>📎 Invoice attached</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--accent3)"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">Jan 15, 2025 · 78,320 km</div>
+              <div class="timeline-title">🚗 Parking collision</div>
+              <div class="timeline-desc">Scratch on rear left bumper. Insurance claim filed. Repair: €430 (covered).</div>
+              <div class="timeline-meta">
+                <span>💶 430 €</span>
+                <span>📎 2 photos</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--accent2)"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">Sep 05, 2024 · 72,400 km</div>
+              <div class="timeline-title">✅ Oil change + filter</div>
+              <div class="timeline-desc">Engine oil change and oil filter replacement. Total Quartz 5W30 oil.</div>
+              <div class="timeline-meta">
+                <span>💶 95 €</span>
+                <span>👤 Midas Lyon</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Maintenance -->
+      <div class="tab-content" id="tab-maintenance">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:500;">Scheduled operations</div>
+          <button class="btn btn-primary" onclick="openModal('modal-add-maintenance')">＋ Schedule</button>
+        </div>
+        <div class="maintenance-list" style="margin-bottom:24px;">
+          <div class="maintenance-item">
+            <div class="maint-priority priority-high"></div>
+            <div class="maint-icon">🛢️</div>
+            <div class="maint-info">
+              <div class="maint-title">Oil change</div>
+              <div class="maint-sub"><span>⏰ 500 km overdue</span><span>👤 To be assigned</span></div>
+            </div>
+            <span class="maint-status-badge" style="background:rgba(224,107,90,0.2);color:var(--accent3)">URGENT</span>
+          </div>
+        </div>
+
+        <div style="font-size:14px;font-weight:500;margin-bottom:12px;">Oil Change Checklist</div>
+        <div class="checklist">
+          <div class="checklist-item checked" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <div class="check-label">Check current oil level</div>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Drain engine oil</div>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Replace oil filter</div>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Fill with new oil (5W30)</div>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Check and replace air filter</div>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Visual check of timing belt</div>
+          </div>
+          <div class="checklist-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Reset the service counter</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Photos -->
+      <div class="tab-content" id="tab-photos">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:500;">Photo album · 8 photos</div>
+          <button class="btn btn-primary">＋ Add photos</button>
+        </div>
+        <div class="photo-grid">
+          <div class="photo-item">🚗<div class="photo-overlay">🔍</div></div>
+          <div class="photo-item">🚙<div class="photo-overlay">🔍</div></div>
+          <div class="photo-item">🛠️<div class="photo-overlay">🔍</div></div>
+          <div class="photo-item">📸<div class="photo-overlay">🔍</div></div>
+          <div class="photo-item" style="border-style:dashed;cursor:pointer;color:var(--text3);">
+            <div style="text-align:center;">
+              <div style="font-size:24px;margin-bottom:6px;">＋</div>
+              <div style="font-size:11px;">Add</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Documents -->
+      <div class="tab-content" id="tab-docs">
+        <div class="upload-zone" style="margin-bottom:16px;">
+          <div class="upload-icon">📄</div>
+          <div class="upload-text">Drag a file here or <span>browse</span></div>
+          <div style="font-size:11px;color:var(--text3);margin-top:6px;">PDF, DOCX — Max 50 MB</div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Type</th>
+              <th>Date</th>
+              <th>Size</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span style="margin-right:8px;">📘</span>Peugeot 308 Manual (2021)</td>
+              <td><span class="tag">Manual</span></td>
+              <td>March 15, 2021</td>
+              <td class="mono">12.4 MB</td>
+              <td><button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">👁 View</button></td>
+            </tr>
+            <tr>
+              <td><span style="margin-right:8px;">📄</span>Registration document</td>
+              <td><span class="tag">Administrative</span></td>
+              <td>March 15, 2021</td>
+              <td class="mono">0.8 MB</td>
+              <td><button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">👁 View</button></td>
+            </tr>
+            <tr>
+              <td><span style="margin-right:8px;">📋</span>AXA Insurance contract</td>
+              <td><span class="tag">Insurance</span></td>
+              <td>June 01, 2024</td>
+              <td class="mono">1.2 MB</td>
+              <td><button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">👁 View</button></td>
+            </tr>
+            <tr>
+              <td><span style="margin-right:8px;">🧾</span>March 2025 service invoice</td>
+              <td><span class="tag">Invoice</span></td>
+              <td>March 10, 2025</td>
+              <td class="mono">0.4 MB</td>
+              <td><button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">👁 View</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab: Costs Detail -->
+      <div class="tab-content" id="tab-costs-detail">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px;">Cost summary</div>
+            <div class="cost-row"><span class="cost-label">Total maintenance cost</span><span class="cost-value positive">2 840 €</span></div>
+            <div class="cost-row"><span class="cost-label">Cost per kilometer</span><span class="cost-value mono">0,032 €/km</span></div>
+            <div class="cost-row"><span class="cost-label">Average annual cost</span><span class="cost-value positive">950 €</span></div>
+            <div class="cost-row"><span class="cost-label">Estimated current value</span><span class="cost-value mono">16 200 €</span></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px;">Recent expenses</div>
+            <div class="cost-row"><span class="cost-label">80,000 km service (March 2025)</span><span class="cost-value positive">380 €</span></div>
+            <div class="cost-row"><span class="cost-label">Parking collision (Jan 2025)</span><span class="cost-value positive">430 €</span></div>
+            <div class="cost-row"><span class="cost-label">Oil change 72,400 km (Sep 2024)</span><span class="cost-value positive">95 €</span></div>
+            <div class="cost-row"><span class="cost-label">Inspection 2024</span><span class="cost-value positive">78 €</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: MAINTENANCE -->
+    <div class="page" id="page-maintenance">
+      <div class="section-header">
+        <div class="section-title">Maintenance & Planning</div>
+        <button class="btn btn-primary" onclick="openModal('modal-add-maintenance')">＋ Schedule maintenance</button>
+      </div>
+
+      <!-- Filtres statut -->
+      <div class="filter-row">
+        <div class="filter-chip active" onclick="filterMaint(this,'all')">All</div>
+        <div class="filter-chip" onclick="filterMaint(this,'urgent')">🔴 Urgent (3)</div>
+        <div class="filter-chip" onclick="filterMaint(this,'upcoming')">🟡 Upcoming (5)</div>
+        <div class="filter-chip" onclick="filterMaint(this,'done')">🟢 Completed</div>
+        <div class="filter-chip" onclick="filterMaint(this,'preventive')">Preventive</div>
+        <div class="filter-chip" onclick="filterMaint(this,'corrective')">Corrective</div>
+      </div>
+
+      <!-- Filtre véhicule + groupement -->
+      <div class="filter-bar">
+        <span class="filter-bar-label">🚗 Vehicle:</span>
+        <select id="maint-vehicle-filter" onchange="applyMaintVehicleFilter()">
+          <option value="">All vehicles</option>
+          <option value="AB-123-CD">🚗 Peugeot 308 · AB-123-CD</option>
+          <option value="XY-456-ZA">🚐 Renault Trafic · XY-456-ZA</option>
+          <option value="LM-789-NP">🚗 Citroën C3 · LM-789-NP</option>
+          <option value="EF-654-GH">🚗 Toyota Yaris · EF-654-GH</option>
+          <option value="QR-321-ST">🚗 Ford Focus · QR-321-ST</option>
+        </select>
+        <div class="toggle-group" id="toggle-group-btn" onclick="toggleGroupByVehicle()">⊞ Group by vehicle</div>
+      </div>
+
+      <!-- Vue GROUPÉE par véhicule -->
+      <div id="maint-grouped" style="display:none;">
+        <div class="group-block">
+          <div class="group-header">
+            <span>🚗 Peugeot 308 SW</span>
+            <span class="group-plate">AB-123-CD</span>
+            <span class="group-count">1 operation · 1 urgent</span>
+          </div>
+          <div class="card" style="margin-bottom:0;border-radius:0 0 var(--radius) var(--radius);margin-top:-1px;">
+            <table class="data-table"><thead><tr><th>Priority</th><th>Type</th><th>Deadline</th><th>Assignee</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span style="width:10px;height:10px;border-radius:50%;background:var(--accent3);display:inline-block;margin-right:6px;"></span>High</td>
+                <td>🛢️ Oil change</td>
+                <td style="color:var(--accent3);">⚠ Overdue</td>
+                <td>Unassigned</td>
+                <td><span class="maint-status-badge" style="background:rgba(224,107,90,0.2);color:var(--accent3)">TO DO</span></td>
+                <td><button class="btn btn-primary" style="padding:5px 12px;font-size:12px;">Handle</button></td>
+              </tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="group-block">
+          <div class="group-header">
+            <span>🚗 Ford Focus Active</span>
+            <span class="group-plate">QR-321-ST</span>
+            <span class="group-count">1 operation · 1 urgent</span>
+          </div>
+          <div class="card" style="margin-bottom:0;border-radius:0 0 var(--radius) var(--radius);margin-top:-1px;">
+            <table class="data-table"><thead><tr><th>Priority</th><th>Type</th><th>Deadline</th><th>Assignee</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span style="width:10px;height:10px;border-radius:50%;background:var(--accent3);display:inline-block;margin-right:6px;"></span>High</td>
+                <td>🛞 Tires</td>
+                <td style="color:var(--accent3);">⚠ Overdue</td>
+                <td>J. Durand</td>
+                <td><span class="maint-status-badge" style="background:rgba(232,197,71,0.2);color:var(--accent)">IN PROGRESS</span></td>
+                <td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">View</button></td>
+              </tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="group-block">
+          <div class="group-header">
+            <span>🚐 Renault Trafic L1H1</span>
+            <span class="group-plate">XY-456-ZA</span>
+            <span class="group-count">1 operation</span>
+          </div>
+          <div class="card" style="margin-bottom:0;border-radius:0 0 var(--radius) var(--radius);margin-top:-1px;">
+            <table class="data-table"><thead><tr><th>Priority</th><th>Type</th><th>Deadline</th><th>Assignee</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span style="width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:6px;"></span>Medium</td>
+                <td>🔍 Vehicle inspection</td>
+                <td style="color:var(--accent);">June 12, 2025</td>
+                <td>HR Department</td>
+                <td><span class="maint-status-badge" style="background:rgba(232,197,71,0.2);color:var(--accent)">PLANNED</span></td>
+                <td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">View</button></td>
+              </tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="group-block">
+          <div class="group-header">
+            <span>🚗 Toyota Yaris GR Sport</span>
+            <span class="group-plate">EF-654-GH</span>
+            <span class="group-count">2 operations</span>
+          </div>
+          <div class="card" style="margin-bottom:0;border-radius:0 0 var(--radius) var(--radius);margin-top:-1px;">
+            <table class="data-table"><thead><tr><th>Priority</th><th>Type</th><th>Deadline</th><th>Assignee</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span style="width:10px;height:10px;border-radius:50%;background:var(--accent2);display:inline-block;margin-right:6px;"></span>Low</td>
+                <td>🛢️ Oil change</td>
+                <td>August 15, 2025</td>
+                <td>Unassigned</td>
+                <td><span class="maint-status-badge" style="background:rgba(79,195,161,0.2);color:var(--accent2)">PLANNED</span></td>
+                <td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">View</button></td>
+              </tr>
+              <tr>
+                <td>—</td>
+                <td>✅ 40,000 km service</td>
+                <td>May 10, 2025</td>
+                <td>J. Durand</td>
+                <td><span class="maint-status-badge" style="background:rgba(79,195,161,0.2);color:var(--accent2)">DONE</span></td>
+                <td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">View</button></td>
+              </tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vue LISTE (défaut) -->
+      <div id="maint-flat">
+        <div class="card">
+          <table class="data-table" id="maint-table">
+            <thead>
+              <tr>
+                <th>Priority</th>
+                <th>Type</th>
+                <th>Vehicle</th>
+                <th>Deadline</th>
+                <th>Assignee</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="maint-tbody">
+              <tr data-vehicle="AB-123-CD" data-filter="urgent preventive">
+                <td><span style="width:10px;height:10px;border-radius:50%;background:var(--accent3);display:inline-block;margin-right:6px;"></span>High</td>
+                <td>🛢️ Oil change</td>
+                <td><span class="mono" style="font-size:12px;color:var(--accent)">AB-123-CD</span> Peugeot 308</td>
+                <td style="color:var(--accent3);">⚠ Overdue</td>
+                <td>Unassigned</td>
+                <td><span class="maint-status-badge" style="background:rgba(224,107,90,0.2);color:var(--accent3)">TO DO</span></td>
+                <td><button class="btn btn-primary" style="padding:5px 12px;font-size:12px;">Handle</button></td>
+              </tr>
+              <tr data-vehicle="QR-321-ST" data-filter="urgent corrective">
+                <td><span style="width:10px;height:10px;border-radius:50%;background:var(--accent3);display:inline-block;margin-right:6px;"></span>High</td>
+                <td>🛞 Tires</td>
+                <td><span class="mono" style="font-size:12px;color:var(--accent)">QR-321-ST</span> Ford Focus</td>
+                <td style="color:var(--accent3);">⚠ Overdue</td>
+                <td>J. Durand</td>
+                <td><span class="maint-status-badge" style="background:rgba(232,197,71,0.2);color:var(--accent)">IN PROGRESS</span></td>
+                <td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">View</button></td>
+              </tr>
+              <tr data-vehicle="XY-456-ZA" data-filter="upcoming preventive">
+                <td><span style="width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:6px;"></span>Medium</td>
+                <td>🔍 Vehicle inspection</td>
+                <td><span class="mono" style="font-size:12px;color:var(--accent)">XY-456-ZA</span> Renault Trafic</td>
+                <td style="color:var(--accent);">June 12, 2025</td>
+                <td>HR Department</td>
+                <td><span class="maint-status-badge" style="background:rgba(232,197,71,0.2);color:var(--accent)">PLANNED</span></td>
+                <td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">View</button></td>
+              </tr>
+              <tr data-vehicle="LM-789-NP" data-filter="upcoming corrective">
+                <td><span style="width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:6px;"></span>Medium</td>
+                <td>🔋 Battery</td>
+                <td><span class="mono" style="font-size:12px;color:var(--accent)">LM-789-NP</span> Citroën C3</td>
+                <td>June 25, 2025</td>
+                <td>C. Martin</td>
+                <td><span class="maint-status-badge" style="background:rgba(232,197,71,0.2);color:var(--accent)">PLANNED</span></td>
+                <td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">View</button></td>
+              </tr>
+              <tr data-vehicle="EF-654-GH" data-filter="upcoming preventive">
+                <td><span style="width:10px;height:10px;border-radius:50%;background:var(--accent2);display:inline-block;margin-right:6px;"></span>Low</td>
+                <td>🛢️ Oil change</td>
+                <td><span class="mono" style="font-size:12px;color:var(--accent)">EF-654-GH</span> Toyota Yaris</td>
+                <td>August 15, 2025</td>
+                <td>Unassigned</td>
+                <td><span class="maint-status-badge" style="background:rgba(79,195,161,0.2);color:var(--accent2)">PLANNED</span></td>
+                <td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">View</button></td>
+              </tr>
+              <tr data-vehicle="EF-654-GH" data-filter="done preventive">
+                <td>—</td>
+                <td>✅ 40,000 km service</td>
+                <td><span class="mono" style="font-size:12px;color:var(--accent)">EF-654-GH</span> Toyota Yaris</td>
+                <td>May 10, 2025</td>
+                <td>J. Durand</td>
+                <td><span class="maint-status-badge" style="background:rgba(79,195,161,0.2);color:var(--accent2)">DONE</span></td>
+                <td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">View</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: CALENDAR -->
+    <div class="page" id="page-calendar">
+      <div class="section-header">
+        <div class="section-title">Calendar — May 2025</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost">← April</button>
+          <button class="btn btn-ghost">Today</button>
+          <button class="btn btn-ghost">June →</button>
+        </div>
+      </div>
+
+      <!-- Filtre véhicule calendrier -->
+      <div class="filter-bar" style="margin-bottom:18px;">
+        <span class="filter-bar-label">🚗 Show:</span>
+        <select id="cal-vehicle-filter" onchange="filterCalendar(this.value)">
+          <option value="">All vehicles</option>
+          <option value="AB-123-CD">🚗 Peugeot 308 · AB-123-CD</option>
+          <option value="XY-456-ZA">🚐 Renault Trafic · XY-456-ZA</option>
+          <option value="LM-789-NP">🚗 Citroën C3 · LM-789-NP</option>
+          <option value="EF-654-GH">🚗 Toyota Yaris · EF-654-GH</option>
+          <option value="QR-321-ST">🚗 Ford Focus · QR-321-ST</option>
+        </select>
+        <div id="cal-vehicle-badge" style="display:none;padding:6px 12px;background:rgba(232,197,71,0.12);border:1px solid rgba(232,197,71,0.3);border-radius:20px;font-size:12px;color:var(--accent);"></div>
+      </div>
+
+      <div class="grid-2" style="grid-template-columns:2fr 1fr;">
+        <div class="card">
+          <div class="cal-grid" style="margin-bottom:8px;">
+            <div class="cal-header">Mon</div>
+            <div class="cal-header">Tue</div>
+            <div class="cal-header">Wed</div>
+            <div class="cal-header">Thu</div>
+            <div class="cal-header">Fri</div>
+            <div class="cal-header">Sat</div>
+            <div class="cal-header">Sun</div>
+          </div>
+          <div class="cal-grid" id="cal-days"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">This month's events</div>
+            <div class="maintenance-list">
+              <div class="maintenance-item" style="padding:10px 12px;">
+                <div class="maint-icon" style="width:28px;height:28px;font-size:12px;">🔧</div>
+                <div class="maint-info">
+                  <div class="maint-title" style="font-size:12px;">Renault Trafic inspection</div>
+                  <div class="maint-sub">June 12 · XY-456-ZA</div>
+                </div>
+              </div>
+              <div class="maintenance-item" style="padding:10px 12px;">
+                <div class="maint-icon" style="width:28px;height:28px;font-size:12px;">🛢️</div>
+                <div class="maint-info">
+                  <div class="maint-title" style="font-size:12px;">Peugeot 308 oil change</div>
+                  <div class="maint-sub">Overdue · AB-123-CD</div>
+                </div>
+              </div>
+              <div class="maintenance-item" style="padding:10px 12px;">
+                <div class="maint-icon" style="width:28px;height:28px;font-size:12px;">🔋</div>
+                <div class="maint-info">
+                  <div class="maint-title" style="font-size:12px;">Citroën C3 battery</div>
+                  <div class="maint-sub">June 25 · LM-789-NP</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">Legend</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+              <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:50%;background:var(--accent);flex-shrink:0;"></span> Preventive maintenance</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:50%;background:var(--accent3);flex-shrink:0;"></span> Repair / Emergency</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:50%;background:#60a0e0;flex-shrink:0;"></span> Vehicle inspection</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:50%;background:var(--accent2);flex-shrink:0;"></span> Reservation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: DOCUMENTS -->
+    <div class="page" id="page-documents">
+      <div class="section-header">
+        <div class="section-title">Documents & Manuals</div>
+        <button class="btn btn-primary" onclick="openUploadModal()">＋ Add a document</button>
+      </div>
+
+      <!-- Filtres véhicule + type -->
+      <div class="filter-bar">
+        <span class="filter-bar-label">🚗 Vehicle:</span>
+        <select onchange="filterDocs('vehicle', this.value)">
+          <option value="">All vehicles</option>
+          <option value="AB-123-CD">🚗 Peugeot 308 · AB-123-CD</option>
+          <option value="XY-456-ZA">🚐 Renault Trafic · XY-456-ZA</option>
+          <option value="LM-789-NP">🚗 Citroën C3 · LM-789-NP</option>
+          <option value="EF-654-GH">🚗 Toyota Yaris · EF-654-GH</option>
+        </select>
+        <span class="filter-bar-label">📄 Type:</span>
+        <select onchange="filterDocs('type', this.value)">
+          <option value="">All types</option>
+          <option value="manual">User manual</option>
+          <option value="registration">Registration document</option>
+          <option value="insurance">Insurance contract</option>
+          <option value="technical_control">Technical inspection</option>
+          <option value="invoice">Invoice / Quote</option>
+          <option value="warranty">Warranty</option>
+          <option value="lease">Leasing contract</option>
+          <option value="accident">Accident report</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <table class="data-table" id="docs-table">
+          <thead>
+            <tr><th>Document</th><th>Vehicle</th><th>Type</th><th>Date</th><th>Size</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="docs-tbody">
+            <tr data-vehicle="AB-123-CD" data-type="manual"><td>📘 Peugeot 308 SW Manual (2021)</td><td class="mono" style="font-size:12px;color:var(--accent)">AB-123-CD</td><td><span class="tag">Manual</span></td><td>Mar 2021</td><td class="mono">12.4 MB</td><td><button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">👁 View</button></td></tr>
+            <tr data-vehicle="XY-456-ZA" data-type="manual"><td>📘 Renault Trafic Manual (2020)</td><td class="mono" style="font-size:12px;color:var(--accent)">XY-456-ZA</td><td><span class="tag">Manual</span></td><td>Jan 2020</td><td class="mono">9.1 MB</td><td><button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">👁 View</button></td></tr>
+            <tr data-vehicle="AB-123-CD" data-type="registration"><td>📄 Peugeot 308 Registration</td><td class="mono" style="font-size:12px;color:var(--accent)">AB-123-CD</td><td><span class="tag">Registration document</span></td><td>mars 2021</td><td class="mono">0.8 MB</td><td><button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">👁 View</button></td></tr>
+            <tr data-vehicle="AB-123-CD" data-type="insurance"><td>📋 AXA Contract — Peugeot 308</td><td class="mono" style="font-size:12px;color:var(--accent)">AB-123-CD</td><td><span class="tag">Insurance</span></td><td>Jun 2024</td><td class="mono">1.2 MB</td><td><button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">👁 View</button></td></tr>
+            <tr data-vehicle="EF-654-GH" data-type="invoice"><td>🧾 Service invoice — Yaris</td><td class="mono" style="font-size:12px;color:var(--accent)">EF-654-GH</td><td><span class="tag">Invoice</span></td><td>May 2025</td><td class="mono">0.4 MB</td><td><button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">👁 View</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MODAL UPLOAD DOCUMENT -->
+    <div class="modal-overlay upload-modal-overlay" id="modal-upload-doc">
+      <div class="modal" style="width:520px;">
+        <div class="modal-header">
+          <div class="modal-title">Add a document</div>
+          <div class="modal-close" onclick="closeModal('modal-upload-doc')">✕</div>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Related vehicle *</label>
+            <select class="form-control" id="upload-vehicle" required>
+              <option value="" disabled selected>Select a vehicle…</option>
+              <option value="1">🚗 Peugeot 308 SW · AB-123-CD</option>
+              <option value="2">🚐 Renault Trafic L1H1 · XY-456-ZA</option>
+              <option value="3">🚗 Citroën C3 Feel · LM-789-NP</option>
+              <option value="4">🚗 Toyota Yaris GR Sport · EF-654-GH</option>
+              <option value="5">🚗 Ford Focus Active · QR-321-ST</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Document type *</label>
+            <select class="form-control" id="upload-type" required>
+              <option value="" disabled selected>Choose type…</option>
+              <option value="manual">📘 User manual</option>
+              <option value="registration">📄 Registration document</option>
+              <option value="insurance">📋 Insurance contract</option>
+              <option value="technical_control">🔍 Vehicle inspection</option>
+              <option value="invoice">🧾 Invoice / Quote</option>
+              <option value="warranty">🛡 Warranty</option>
+              <option value="lease">📑 Leasing contract</option>
+              <option value="accident">🚨 Accident report</option>
+              <option value="other">📎 Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Document title</label>
+            <input class="form-control" type="text" id="upload-title" placeholder="Leave blank to use file name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">File *</label>
+            <div class="upload-zone" onclick="document.getElementById('upload-file-input').click()" style="padding:24px;">
+              <div class="upload-icon" style="font-size:24px;margin-bottom:8px;">📤</div>
+              <div class="upload-text" id="upload-filename">Drag a file here or <span>browse</span></div>
+              <div style="font-size:11px;color:var(--text3);margin-top:4px;">PDF, Office, images — Max 50 MB</div>
+            </div>
+            <input type="file" id="upload-file-input" style="display:none" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" onchange="updateFilename(this)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Notes (optional)</label>
+            <textarea class="form-control" rows="2" placeholder="Remarks, reference number…"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" onclick="closeModal('modal-upload-doc')">Cancel</button>
+          <button class="btn btn-primary" onclick="submitUploadDemo()">📤 Upload</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: PHOTOS -->
+    <div class="page" id="page-photos">
+      <div class="section-header">
+        <div class="section-title">Fleet photos</div>
+        <button class="btn btn-primary">＋ Add photos</button>
+      </div>
+      <div class="filter-row">
+        <div class="filter-chip active">All vehicles</div>
+        <div class="filter-chip">AB-123-CD</div>
+        <div class="filter-chip">XY-456-ZA</div>
+        <div class="filter-chip">Damage</div>
+        <div class="filter-chip">Before/After</div>
+      </div>
+      <div class="photo-grid" style="grid-template-columns:repeat(6,1fr);">
+        <div class="photo-item">🚗<div class="photo-overlay">🔍</div></div>
+        <div class="photo-item">🚐<div class="photo-overlay">🔍</div></div>
+        <div class="photo-item">🔧<div class="photo-overlay">🔍</div></div>
+        <div class="photo-item">🛠️<div class="photo-overlay">🔍</div></div>
+        <div class="photo-item">🚙<div class="photo-overlay">🔍</div></div>
+        <div class="photo-item">📸<div class="photo-overlay">🔍</div></div>
+        <div class="photo-item">🚗<div class="photo-overlay">🔍</div></div>
+        <div class="photo-item">🔍<div class="photo-overlay">🔍</div></div>
+        <div class="photo-item" style="border-style:dashed;color:var(--text3);">
+          <div style="text-align:center;"><div style="font-size:24px;">＋</div><div style="font-size:11px;margin-top:4px;">Add</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: COSTS -->
+    <div class="page" id="page-costs">
+      <div class="section-header">
+        <div class="section-title">Costs & Budget</div>
+        <button class="btn btn-primary">📊 Export CSV</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card red"><div class="stat-icon">💶</div><div class="stat-value">14 320€</div><div class="stat-label">Total cost 2025</div></div>
+        <div class="stat-card yellow"><div class="stat-icon">📋</div><div class="stat-value">1 193€</div><div class="stat-label">Monthly average</div></div>
+        <div class="stat-card green"><div class="stat-icon">🚗</div><div class="stat-value">952€</div><div class="stat-label">Avg. cost / vehicle</div></div>
+        <div class="stat-card blue"><div class="stat-icon">📈</div><div class="stat-value">20 000€</div><div class="stat-label">Annual budget</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Costs by vehicle (2025)</div></div>
+        <table class="data-table">
+          <thead><tr><th>Vehicle</th><th>Maintenance</th><th>Repairs</th><th>Inspection</th><th>Total</th><th>Budget</th></tr></thead>
+          <tbody>
+            <tr><td>🚗 Peugeot 308 · AB-123-CD</td><td class="mono">475 €</td><td class="mono">430 €</td><td class="mono">78 €</td><td class="mono cost-value positive">983 €</td><td><div class="progress-bar" style="width:120px;"><div class="progress-fill yellow" style="width:65%;"></div></div></td></tr>
+            <tr><td>🚐 Renault Trafic · XY-456-ZA</td><td class="mono">320 €</td><td class="mono">0 €</td><td class="mono">0 €</td><td class="mono cost-value">320 €</td><td><div class="progress-bar" style="width:120px;"><div class="progress-fill green" style="width:21%;"></div></div></td></tr>
+            <tr><td>🚗 Citroën C3 · LM-789-NP</td><td class="mono">280 €</td><td class="mono">650 €</td><td class="mono">82 €</td><td class="mono cost-value positive">1 012 €</td><td><div class="progress-bar" style="width:120px;"><div class="progress-fill red" style="width:101%;"></div></div></td></tr>
+            <tr><td>🚗 Toyota Yaris · EF-654-GH</td><td class="mono">380 €</td><td class="mono">0 €</td><td class="mono">75 €</td><td class="mono cost-value">455 €</td><td><div class="progress-bar" style="width:120px;"><div class="progress-fill green" style="width:30%;"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PAGE: REPORTS -->
+    <div class="page" id="page-reports">
+      <div class="section-header">
+        <div class="section-title">Reports</div>
+        <button class="btn btn-primary">📄 Generate a report</button>
+      </div>
+      <div class="grid-3">
+        <div class="card" style="cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:32px;margin-bottom:12px;">📊</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:6px;">Monthly report</div>
+          <div style="font-size:12px;color:var(--text3);">Summary of all maintenance and costs for the current month.</div>
+          <button class="btn btn-ghost" style="margin-top:16px;width:100%;">Generate</button>
+        </div>
+        <div class="card" style="cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:32px;margin-bottom:12px;">💶</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:6px;">Financial report</div>
+          <div style="font-size:12px;color:var(--text3);">Cost analysis by vehicle, type, and period.</div>
+          <button class="btn btn-ghost" style="margin-top:16px;width:100%;">Generate</button>
+        </div>
+        <div class="card" style="cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:32px;margin-bottom:12px;">🚗</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:6px;">Fleet status</div>
+          <div style="font-size:12px;color:var(--text3);">Overview of all vehicles and their current status.</div>
+          <button class="btn btn-ghost" style="margin-top:16px;width:100%;">Generate</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: USERS -->
+    <div class="page" id="page-users">
+      <div class="section-header">
+        <div class="section-title">Users & Permissions</div>
+        <button class="btn btn-primary">＋ Invite a user</button>
+      </div>
+      <div class="card">
+        <table class="data-table">
+          <thead><tr><th>User</th><th>Role</th><th>Vehicle access</th><th>Last login</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;">MA</div><div><div style="font-size:13px;font-weight:500;">Martin A.</div><div style="font-size:11px;color:var(--text3);">martin@example.com</div></div></div></td>
+              <td><span class="tag" style="background:rgba(232,197,71,0.2);color:var(--accent);border-color:rgba(232,197,71,0.3);">Administrator</span></td>
+              <td>All</td>
+              <td>Today</td>
+              <td><span class="maint-status-badge" style="background:rgba(79,195,161,0.2);color:var(--accent2)">ACTIVE</span></td>
+              <td><button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">Edit</button></td>
+            </tr>
+            <tr>
+              <td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:linear-gradient(135deg,#e8c547,#c8a530);">JD</div><div><div style="font-size:13px;font-weight:500;">Julie D.</div><div style="font-size:11px;color:var(--text3);">julie@example.com</div></div></div></td>
+              <td><span class="tag">Fleet manager</span></td>
+              <td>All</td>
+              <td>Yesterday</td>
+              <td><span class="maint-status-badge" style="background:rgba(79,195,161,0.2);color:var(--accent2)">ACTIVE</span></td>
+              <td><button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">Edit</button></td>
+            </tr>
+            <tr>
+              <td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:linear-gradient(135deg,#e06b5a,#b84a35);">CM</div><div><div style="font-size:13px;font-weight:500;">Christophe M.</div><div style="font-size:11px;color:var(--text3);">c.martin@example.com</div></div></div></td>
+              <td><span class="tag">User</span></td>
+              <td>LM-789-NP, EF-654-GH</td>
+              <td>May 22</td>
+              <td><span class="maint-status-badge" style="background:rgba(79,195,161,0.2);color:var(--accent2)">ACTIVE</span></td>
+              <td><button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">Edit</button></td>
+            </tr>
+            <tr>
+              <td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:linear-gradient(135deg,#8060e0,#6040c0);">GD</div><div><div style="font-size:13px;font-weight:500;">Garage Dupont</div><div style="font-size:11px;color:var(--text3);">garage@dupont.fr</div></div></div></td>
+              <td><span class="tag" style="color:var(--text3);">External guest</span></td>
+              <td>AB-123-CD (read-only)</td>
+              <td>March 10</td>
+              <td><span class="maint-status-badge" style="background:rgba(90,95,112,0.2);color:var(--text3)">GUEST</span></td>
+              <td><button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">Edit</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PAGE: SETTINGS -->
+    <div class="page" id="page-settings">
+      <div class="section-header">
+        <div class="section-title">Settings</div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:16px;">General</div>
+          <div class="form-group">
+            <label class="form-label">Organization name</label>
+            <input class="form-control" type="text" value="My Company LLC">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Time zone</label>
+            <select class="form-control"><option>Europe/Paris (UTC+2)</option></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Default language</label>
+            <select class="form-control"><option>English</option><option>Français</option><option>Deutsch</option></select>
+          </div>
+          <button class="btn btn-primary">💾 Save</button>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:16px;">Notifications</div>
+          <div class="form-group">
+            <label class="form-label">Maintenance reminder</label>
+            <select class="form-control"><option>7 days before</option><option>14 days before</option><option>30 days before</option></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Max upload size</label>
+            <select class="form-control"><option>50 MB</option><option>100 MB</option><option>200 MB</option></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Notification email</label>
+            <input class="form-control" type="email" value="admin@example.com">
+          </div>
+          <button class="btn btn-primary">💾 Save</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end content -->
+</div><!-- end main -->
+
+<!-- MODALS -->
+
+<!-- Modal: Add Vehicle -->
+<div class="modal-overlay" id="modal-add-vehicle">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add a vehicle</div>
+      <div class="modal-close" onclick="closeModal('modal-add-vehicle')">✕</div>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">License plate *</label>
+          <input class="form-control" type="text" placeholder="AB-123-CD">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Type *</label>
+          <select class="form-control">
+            <option>Car</option>
+            <option>Van</option>
+            <option>Truck</option>
+            <option>Motorcycle</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Make *</label>
+          <input class="form-control" type="text" placeholder="Peugeot, Renault...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Model *</label>
+          <input class="form-control" type="text" placeholder="308 SW, Trafic...">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Year</label>
+          <input class="form-control" type="number" placeholder="2023">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fuel type</label>
+          <select class="form-control">
+            <option>Diesel</option>
+            <option>Petrol</option>
+            <option>Electric</option>
+            <option>Hybrid</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Current mileage</label>
+          <input class="form-control" type="number" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">VIN number</label>
+          <input class="form-control" type="text" placeholder="VF3...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea class="form-control" rows="2" placeholder="Free notes..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-add-vehicle')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-add-vehicle')">✓ Add vehicle</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add Maintenance -->
+<div class="modal-overlay" id="modal-add-maintenance">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Schedule maintenance</div>
+      <div class="modal-close" onclick="closeModal('modal-add-maintenance')">✕</div>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Vehicle *</label>
+        <select class="form-control">
+          <option>Peugeot 308 · AB-123-CD</option>
+          <option>Renault Trafic · XY-456-ZA</option>
+          <option>Citroën C3 · LM-789-NP</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Maintenance type *</label>
+          <select class="form-control">
+            <option>Oil change</option>
+            <option>Technical inspection</option>
+            <option>Service</option>
+            <option>Repair</option>
+            <option>Tires</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Priority</label>
+          <select class="form-control">
+            <option>🔴 High</option>
+            <option>🟡 Medium</option>
+            <option>🟢 Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Deadline</label>
+          <input class="form-control" type="date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mileage limit</label>
+          <input class="form-control" type="number" placeholder="90 000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Estimated cost (€)</label>
+          <input class="form-control" type="number" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Assignee</label>
+          <select class="form-control">
+            <option>Unassigned</option>
+            <option>Martin A.</option>
+            <option>Julie D.</option>
+            <option>Christophe M.</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" rows="2" placeholder="Operation details..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-add-maintenance')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-add-maintenance')">✓ Schedule</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Report Issue -->
+<div class="modal-overlay" id="modal-report-issue">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Report an issue</div>
+      <div class="modal-close" onclick="closeModal('modal-report-issue')">✕</div>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Issue description *</label>
+        <textarea class="form-control" rows="3" placeholder="e.g.: Grinding noise when braking..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Type</label>
+          <select class="form-control"><option>Mechanical</option><option>Electronic</option><option>Body work</option><option>Other</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Urgency</label>
+          <select class="form-control"><option>🔴 Urgent</option><option>🟡 Moderate</option><option>🟢 Non-urgent</option></select>
+        </div>
+      </div>
+      <div class="upload-zone" style="padding:20px;">
+        <div class="upload-icon" style="font-size:20px;margin-bottom:6px;">📷</div>
+        <div class="upload-text" style="font-size:12px;">Add <span>photos</span> of the issue</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-report-issue')">Cancel</button>
+      <button class="btn btn-danger" onclick="closeModal('modal-report-issue')">⚠ Report</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAVIGATION ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  const titles = {
+    dashboard: ['Dashboard', 'Fleet overview'],
+    vehicles: ['Vehicles', 'Fleet management (15 vehicles)'],
+    maintenance: ['Maintenance', 'Planning & tracking'],
+    calendar: ['Calendar', 'May 2025'],
+    documents: ['Documents & Manuals', 'Document library'],
+    photos: ['Photos', 'Fleet gallery'],
+    costs: ['Costs & Budget', 'Financial analysis 2025'],
+    reports: ['Reports', 'PDF report generation'],
+    users: ['Users', 'Access management'],
+    settings: ['Settings', 'Application configuration'],
+    'vehicle-detail': ['Peugeot 308 SW', 'AB-123-CD · Vehicle sheet']
+  };
+
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+
+  const [title, sub] = titles[id] || [id, ''];
+  document.getElementById('page-title').childNodes[0].textContent = title + ' ';
+  document.getElementById('page-sub').textContent = sub;
+
+  // Highlight nav
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + id + "'")) {
+      n.classList.add('active');
+    }
+  });
+}
+
+function showVehicleDetail() {
+  showPage('vehicle-detail');
+}
+
+// ── MODALS ──
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+});
+
+// ── TABS ──
+function switchTab(id, el) {
+  const container = el.closest('.page') || document.querySelector('.page.active');
+  container.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  container.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const tc = document.getElementById(id);
+  if (tc) tc.classList.add('active');
+}
+
+// ── CHECKLIST ──
+function toggleCheck(item) {
+  item.classList.toggle('checked');
+}
+
+// ── FILTER CHIPS ──
+document.querySelectorAll('.filter-row').forEach(row => {
+  row.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      row.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+});
+
+// ── CHART ──
+function renderChart() {
+  const container = document.getElementById('chart-costs');
+  if (!container) return;
+
+  const data = [
+    { month: 'Dec', prev: 420, corr: 180 },
+    { month: 'Jan', prev: 310, corr: 640 },
+    { month: 'Feb', prev: 280, corr: 90 },
+    { month: 'Mar', prev: 560, corr: 200 },
+    { month: 'Apr', prev: 380, corr: 150 },
+    { month: 'May', prev: 490, corr: 320 },
+  ];
+
+  const maxVal = Math.max(...data.map(d => d.prev + d.corr));
+
+  data.forEach(d => {
+    const group = document.createElement('div');
+    group.className = 'chart-bar-group';
+
+    const barsWrap = document.createElement('div');
+    barsWrap.style.cssText = 'display:flex;gap:3px;align-items:flex-end;width:100%;height:100%;';
+
+    const corrH = Math.round((d.corr / maxVal) * 130);
+    const prevH = Math.round((d.prev / maxVal) * 130);
+
+    const b1 = document.createElement('div');
+    b1.className = 'chart-bar';
+    b1.style.cssText = `height:${prevH}px;background:var(--accent);flex:1;opacity:0.8;`;
+    b1.title = `Preventive: ${d.prev}€`;
+
+    const b2 = document.createElement('div');
+    b2.className = 'chart-bar';
+    b2.style.cssText = `height:${corrH}px;background:var(--accent3);flex:1;opacity:0.7;`;
+    b2.title = `Corrective: ${d.corr}€`;
+
+    barsWrap.appendChild(b1);
+    barsWrap.appendChild(b2);
+
+    const label = document.createElement('div');
+    label.className = 'chart-label';
+    label.textContent = d.month;
+
+    group.appendChild(barsWrap);
+    group.appendChild(label);
+    container.appendChild(group);
+  });
+}
+
+// ── CALENDAR ──
+function renderCalendar() {
+  const container = document.getElementById('cal-days');
+  if (!container) return;
+
+  const events = { 5: 'has-event', 10: 'has-event event-repair', 12: 'has-event', 15: 'has-event', 23: 'today has-event event-repair', 25: 'has-event', 28: 'has-event event-ct' };
+
+  // May 2025 starts on Thursday (4), padding with prev month
+  const startDay = 3; // 0=Mon
+  for (let i = 0; i < startDay; i++) {
+    const d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.textContent = 28 + i;
+    container.appendChild(d);
+  }
+
+  for (let day = 1; day <= 31; day++) {
+    const d = document.createElement('div');
+    d.className = 'cal-day ' + (events[day] || '');
+    d.textContent = day;
+    container.appendChild(d);
+  }
+
+  // Fill remaining
+  let remaining = (7 - ((startDay + 31) % 7)) % 7;
+  for (let i = 1; i <= remaining; i++) {
+    const d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.textContent = i;
+    container.appendChild(d);
+  }
+}
+
+// ── MAINTENANCE FILTERS ──
+let maintGrouped = false;
+let maintActiveFilter = 'all';
+let maintVehicleFilter = '';
+
+function filterMaint(el, filter) {
+  document.querySelectorAll('#page-maintenance .filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  maintActiveFilter = filter;
+  applyMaintFilters();
+}
+
+function applyMaintVehicleFilter() {
+  maintVehicleFilter = document.getElementById('maint-vehicle-filter').value;
+  applyMaintFilters();
+}
+
+function applyMaintFilters() {
+  const rows = document.querySelectorAll('#maint-tbody tr');
+  rows.forEach(row => {
+    const v = row.dataset.vehicle || '';
+    const f = row.dataset.filter || '';
+    const vehicleMatch = !maintVehicleFilter || v === maintVehicleFilter;
+    const filterMatch  = maintActiveFilter === 'all' || f.includes(maintActiveFilter);
+    row.style.display = (vehicleMatch && filterMatch) ? '' : 'none';
+  });
+}
+
+function toggleGroupByVehicle() {
+  maintGrouped = !maintGrouped;
+  const btn = document.getElementById('toggle-group-btn');
+  btn.classList.toggle('active', maintGrouped);
+  document.getElementById('maint-flat').style.display    = maintGrouped ? 'none' : 'block';
+  document.getElementById('maint-grouped').style.display = maintGrouped ? 'block' : 'none';
+}
+
+// ── CALENDAR FILTER ──
+function filterCalendar(vehicleId) {
+  const badge = document.getElementById('cal-vehicle-badge');
+  const events = document.querySelectorAll('#page-calendar .maintenance-item');
+  
+  if (!vehicleId) {
+    badge.style.display = 'none';
+    events.forEach(e => e.style.display = '');
+    return;
+  }
+
+  const labels = {
+    'AB-123-CD': 'Peugeot 308 · AB-123-CD',
+    'XY-456-ZA': 'Renault Trafic · XY-456-ZA',
+    'LM-789-NP': 'Citroën C3 · LM-789-NP',
+    'EF-654-GH': 'Toyota Yaris · EF-654-GH',
+    'QR-321-ST': 'Ford Focus · QR-321-ST',
+  };
+
+  badge.style.display = '';
+  badge.textContent   = '🔍 ' + (labels[vehicleId] || vehicleId);
+
+  events.forEach(e => {
+    const sub = e.querySelector('.maint-sub');
+    const show = sub && sub.textContent.includes(vehicleId);
+    e.style.display = show ? '' : 'none';
+  });
+}
+
+// ── DOCUMENT FILTER ──
+let docVehicleFilter = '';
+let docTypeFilter    = '';
+
+function filterDocs(key, value) {
+  if (key === 'vehicle') docVehicleFilter = value;
+  if (key === 'type')    docTypeFilter    = value;
+
+  document.querySelectorAll('#docs-tbody tr').forEach(row => {
+    const vehicleMatch = !docVehicleFilter || row.dataset.vehicle === docVehicleFilter;
+    const typeMatch    = !docTypeFilter    || row.dataset.type    === docTypeFilter;
+    row.style.display  = (vehicleMatch && typeMatch) ? '' : 'none';
+  });
+}
+
+// ── UPLOAD MODAL ──
+function openUploadModal() {
+  openModal('modal-upload-doc');
+}
+
+function updateFilename(input) {
+  const label = document.getElementById('upload-filename');
+  if (input.files.length) {
+    label.innerHTML = '✅ <strong>' + input.files[0].name + '</strong> selected';
+  }
+}
+
+function submitUploadDemo() {
+  const vehicle = document.getElementById('upload-vehicle').value;
+  const type    = document.getElementById('upload-type').value;
+  const file    = document.getElementById('upload-file-input').files[0];
+
+  if (!vehicle || !type) {
+    alert('Please select a vehicle and a document type.');
+    return;
+  }
+
+  // Démo : ajoute visuellement la ligne au tableau
+  if (file) {
+    const typeLabels = {
+      manual:'Manual', registration:'Registration', insurance:'Insurance',
+      technical_control:'Inspection', invoice:'Invoice', warranty:'Warranty',
+      lease:'Leasing', accident:'Accident report', other:'Other'
+    };
+    const vehiclePlates = {'1':'AB-123-CD','2':'XY-456-ZA','3':'LM-789-NP','4':'EF-654-GH','5':'QR-321-ST'};
+    const plate = vehiclePlates[vehicle] || '?';
+    const size  = (file.size / (1024 * 1024)).toFixed(1) + ' MB';
+    const tbody = document.getElementById('docs-tbody');
+    const tr    = document.createElement('tr');
+    tr.dataset.vehicle = plate;
+    tr.dataset.type    = type;
+    tr.innerHTML = `<td>📎 ${file.name}</td><td class="mono" style="font-size:12px;color:var(--accent)">${plate}</td><td><span class="tag">${typeLabels[type]||type}</span></td><td>today</td><td class="mono">${size}</td><td><button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;">👁 View</button></td>`;
+    tbody.insertBefore(tr, tbody.firstChild);
+  }
+
+  closeModal('modal-upload-doc');
+}
+
+// ── INIT ──
+renderChart();
+renderCalendar();
+showPage('dashboard');
+</script>
+</body>
+</html>
