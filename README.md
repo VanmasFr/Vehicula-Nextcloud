@@ -374,7 +374,6 @@ A **Nextcloud app** designed to **track vehicle maintenance, usage, and document
 
 ## **✅ Roadmap Checklist**
 
-*Use this to track progress. Strike through or check off completed items.*
 
 ### **Phase 1: Core Features**
 
