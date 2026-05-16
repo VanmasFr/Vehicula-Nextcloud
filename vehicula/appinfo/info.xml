@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	  xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>vehicula</id>
+	<name>Vehicula</name>
+	<summary>Vehicula is a Nextcloud app designed to help individuals and organizations track, manage, and maintain their vehicles with ease.</summary>
+	<description>A Nextcloud app designed to track vehicle maintenance, usage, and documentation for personal or professional use. Key features include:
+
+- Centralized user manuals (auto/manual upload, preview in Nextcloud).
+- Photo management (before/after repairs, damage tracking).
+- Calendar integration (maintenance reminders, vehicle reservations).
+- Collaboration (share access with internal/external users).
+- Statistics dashboard (visual analytics for vehicles and fleets).</description>
+	<version>1.0.0</version>
+	<licence>AGPL-3.0-or-later</licence>
+	<author mail="vzokkzynj@mozmail.com" homepage="">Jonathan Berthet</author>
+	<namespace>Vehicula</namespace>
+	<category>monitoring</category>
+	<category>organization</category>
+	<category>tools</category>
+	<bugs>https://github.com/jonathan-berthet/Vehicula-Nextcloud/issues</bugs>
+	<dependencies>
+		<nextcloud min-version="31" max-version="32"/>
+	</dependencies>
+	<navigations>
+		<navigation>
+			<id>vehicula</id>
+			<name>Vehicula</name>
+			<route>vehicula.page.index</route>
+			<icon>app.svg</icon>
+			<type>link</type>
+		</navigation>
+	</navigations>
+</info>
