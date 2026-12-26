@@ -24,7 +24,6 @@ These are proposals from the original project roadmap. They have no committed re
 | CSV import | How can users preview a migration and catch duplicate vehicles before saving? |
 | Fuel and energy tracking | Which measurements are useful for fleets with both combustion and electric vehicles? |
 | Fleet analytics | Would cost per kilometre, downtime or booking utilisation help most? |
-| More languages | Which languages can contributors translate and maintain? |
 | Optional OBD and GPS integrations | What information should be collected, who should see it and how long should it be kept? |
 
 When proposing an idea, describe a specific task, who needs to perform it and what you do today. A small example with fictional data is especially helpful.
