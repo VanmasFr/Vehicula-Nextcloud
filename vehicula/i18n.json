@@ -1,0 +1,9 @@
+{
+  "source": "en",
+  "fallback": "en",
+  "languages": [
+    "fr",
+    "en",
+    "de"
+  ]
+}

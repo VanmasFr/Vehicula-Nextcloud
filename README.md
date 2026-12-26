@@ -1,429 +1,156 @@
-# Vehicula-Nextcloud
-Vehicula is a Nextcloud app designed to help individuals and organizations track, manage, and maintain their vehicles with ease.
+# Vehicula — Vehicle & fleet management for Nextcloud
 
+**Manage maintenance, bookings, documents and costs on your own Nextcloud server.**
 
-This application is new. I do have a clear view of what I want, but I'm not competent enough to make it real - it's were you can help. You can find below a list of features that I would like to have in my app, and a checklist to follow the achievement of it. Please be free to provide additional feature/improvment.
+Vehicula is a free, open-source app for family cars, company vans and shared fleets. Drivers can report faults, dispatchers can book vehicles for a team, and finance staff can track spending without giving every driver access to the budget. The interface follows the Nextcloud account language by default; each user can choose French, English or German under **Settings → Interface language**.
 
-In order to not work for nothing, please warn me if you start working on the code. No need to have too much people working separately.
+**Version 1.2.0** · **Nextcloud 31–35** · **English, French and German** · [AGPL-3.0-or-later](#license)
 
-++ I do not have competency in coding, but I used AI to create a .html file, that shows what I have in mind. You will find this file in the root folder.
+[Installation](#installation) · [Features](#features) · [Permissions](#sharing-and-permissions) · [Exports](#reports-and-exports) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
+[Documentation](vehicula/README.md) · [Français](vehicula/README.fr.md) · [Deutsch](vehicula/README.de.md) · [Security](SECURITY.md) · [Changelog](vehicula/CHANGELOG.md)
 
+## Meet Orbit Services 🛸
 
-# **Vehicula - Development Roadmap**
+Who booked Comet for Christmas Eve? Why is Glacier still in the hangar? And how much did we spend getting ice off the landing gear?
 
-*Nextcloud App for Vehicle Maintenance & Fleet Management*
+Orbit Services runs a fleet of four flying saucers with a very long commute. The screenshots show Vehicula 1.2.0 running in Nextcloud with fictional demo records and AI-generated vehicle photos. “Flying saucer” is a custom vehicle type you can add in Settings.
 
----
+![Four flying saucers in the vehicle grid. Glacier is under repair, while Eclipse, Aurora and Comet are active.](docs/images/vehicles.png)
 
-## **📌 1. General Information**
+## Features
 
-### **1.1. App Name**
+| What you need to do | How Vehicula helps |
+| --- | --- |
+| Find an available vehicle | See bookings and maintenance together. Overlapping bookings are blocked. |
+| Keep up with servicing | Track dates and mileage, assign tasks and work through checklists. |
+| Hand over a vehicle | Keep its history, photos, manuals and invoices together, including earlier file versions. |
+| Attach paperwork to maintenance | Upload one or more documents directly from the maintenance window and find every linked file. |
+| Work in your language | Follow the Nextcloud account language or choose a personal interface language in Settings. |
+| Control spending | Compare costs across vehicles and get alerts at 80% and 100% of annual budgets. |
+| Work across teams | Switch between private fleets, combine roles and restrict access to selected vehicles. |
+| Prepare a report | Choose a date range and export a PDF or spreadsheet. |
 
-- **Primary Name**: **Vehicula**
+## Your data stays on your Nextcloud instance
 
+Vehicula uses existing Nextcloud accounts and the instance’s database. Photos, documents and their previous versions live in private app storage, outside the Files app. No separate Vehicula account or server is required.
 
-### **1.2. Description**
+For a complete backup, include the Nextcloud database, configuration and data directory. Vehicle exports contain only the current versions of selected files.
 
-A **Nextcloud app** designed to **track vehicle maintenance, usage, and documentation** for personal or professional use. Key features include:
+## The morning handover
 
-- Centralized **user manuals** (auto/manual upload, preview in Nextcloud).
-- **Photo management** (before/after repairs, damage tracking).
-- **Calendar integration** (maintenance reminders, vehicle reservations).
-- **Collaboration** (share access with internal/external users).
-- **Statistics dashboard** (visual analytics for vehicles and fleets).
+Luna starts her shift with three active vehicles and one overdue job. Glacier is waiting for a liquid helium flush. The dashboard shows what needs attention, who’s been working on the fleet and how costs have changed over the past six months. Select an alert to open the relevant record.
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
+  <img src="docs/images/dashboard.png" alt="Orbit Services dashboard: three active vehicles, Glacier in maintenance, one overdue task and a six-month cost chart.">
+</picture>
 
----
+[Light dashboard](docs/images/dashboard.png) · [Dark dashboard](docs/images/dashboard-dark.png)
 
-## **🚗 2. Core Features**
+<details>
+<summary>View the dashboard on a phone</summary>
 
-### **2.1. Vehicle Management**
+<img src="docs/images/mobile.png" width="340" alt="Mobile dashboard in dark mode with four summary cards and upcoming maintenance ordered by deadline.">
 
-#### **2.1.1. Vehicle Profile**
+</details>
 
-- **Basic Info**:
-  - License plate (unique, required)
-  - Brand, model, year
-  - Vehicle type (car, truck, motorcycle, etc.)
-  - Current mileage (manual/OBD API update)
-  - VIN (Vehicle Identification Number)
-  - Owner (user/department)
-  - Status (active, in repair, retired, sold)
-  - Location (default parking spot)
-  - Acquisition date
-  - Purchase value / current value
-  - Insurance (policy number, expiry date, provider)
-  - Fuel type (gasoline, diesel, electric, hybrid)
-  - Average consumption (L/100km or kWh/100km)
-  - Color
-  - Free notes (e.g., "Reserved for deliveries")
-- **Associated Documents**:
-  - **User Manuals**:
-    - **Auto-upload**: Internal database (user-contributed). Manuals are stored in a centralised server, and it is automatically loaded in user's Nextcloud and in the app. --> Not to be done in the first step, will be implemented later.
-    - **Manual upload**: PDF or other formats.
-    - **Preview in Nextcloud** (no forced download).
-    - Tag important pages (e.g., "30,000 km maintenance").
-    - Search within manuals (OCR for scanned PDFs).
-  - Other documents: Registration, service history, warranties, etc.
-- **Photos**:
-  - Multiple photos per vehicle (interior, exterior, damage, etc.).
-  - **Albums** (e.g., "Before Repair", "After Accident", "2026 Inspection").
-  - **Side-by-side comparison** (before/after).
-  - **Annotations** (e.g., arrows to highlight damage).
-
-#### **2.1.2. Vehicle History**
-
-- **Event Log**:
-  - Date, event type (maintenance, accident, repair, etc.), description, cost, mileage, responsible person.
-  - Attachments (invoices, quotes, photos).
-  - **Filtering** by date, type, cost, etc.
-- **Cost Tracking**:
-  - Total maintenance cost, cost per km, annual cost.
-  - **Charts** (cost trends, failure frequency, etc.).
-
----
-
-### **2.2. Maintenance Management**
-
-#### **2.2.1. Scheduling**
-
-- **Integrated Calendar**:
-  - Sync with **Nextcloud Calendar** (or create a dedicated one).
-  - **Automatic reminders** (e.g., "Oil change in 5,000 km" or "Inspection in 3 months").
-  - **Maintenance Types**:
-    - Preventive (oil change, filters, etc.).
-    - Corrective (repairs).
-    - Mandatory checks (technical inspection, insurance, etc.).
-  - **Custom frequency** (every X km or X months).
-  - **Priority levels** (low, medium, high, urgent).
-- **Shared Tasks**:
-  - Assign to a user/group.
-  - **Status** (to-do, in progress, completed, cancelled).
-  - **Notifications** (email, Nextcloud notification, SMS if configured).
-
-#### **2.2.2. Operation Tracking**
-
-- **Checklists** for routine maintenance (e.g., "Oil Change" = [oil, oil filter, air filter]).
-- **Intervention History**:
-  - Who performed the maintenance?
-  - When?
-  - What was the mileage?
-  - Cost and replaced parts.
-- **Alerts** for overdue maintenance.
-
----
-
-### **2.3. User & Permission Management**
-
-- **Roles**:
-  - **Admin**: Full access (add/remove vehicles, manage users).
-  - **Fleet Manager**: Edit vehicles, schedule maintenance.
-  - **Standard User**: View and add events (e.g., report an issue).
-  - **External Guest**: Read-only or limited access (e.g., mechanic, insurer).
-- **Sharing**:
-  - Share vehicles/calendars with **Nextcloud users** or **public links** (password-protected if needed).
-  - **Fine-grained permissions** (e.g., "User can only view photos of Vehicle X").
-
----
-
-### **2.4. Integrations & API**
-
-- **Nextcloud Integration**:
-  - Use **Nextcloud APIs** for:
-    - File management (manuals, photos).
-    - Calendar sync.
-    - Notifications.
-    - Authentication (SSO).
-  - **Webhooks** for external actions (e.g., send email when maintenance is due).
-- **External APIs**:
-  - **OBD Device Connection**: Fetch mileage and error codes in real-time.
-  - **GPS Tracking**: Vehicle location history (for fleets).
-  - **Import/Export**:
-    - Export data as **CSV/Excel** (for accounting).
-    - Import from **CSV** (migration from other software).
-- **Mobile Compatibility**:
-  - Responsive design for **smartphones/tablets**.
-  - Optional **mobile app** (via Capacitor/React Native).
-
----
-
-### **2.5. Advanced Features (Optional)**
-
-- **Cost & Budget Tracking**:
-  - Annual budget per vehicle/fleet.
-  - Alerts for budget overruns.
-- **Reservation System**:
-  - Vehicle booking calendar (who uses which vehicle and when).
-  - Conflict detection.
-- **Performance Tracking**:
-  - Fuel consumption (manual or OBD API).
-  - **Trip analysis** (distance, driving time, average speed).
-- **Spare Parts Management**:
-  - Inventory of spare parts.
-  - Alerts for low stock.
-- **Automated Reports**:
-  - Generate **PDF reports** (e.g., "Monthly Maintenance Report").
-  - Auto-send via email.
-- **Multi-Fleet Support**:
-  - Manage multiple fleets (e.g., vehicles in France and Germany).
-- **Customization**:
-  - Custom fields (e.g., "Foreign License Plate" for international fleets).
-  - **Templates** for vehicle profiles (e.g., "Company Car" vs "Delivery Truck").
-
----
-
----
-
-## **📊 3. Statistics Dashboard**
-
-*A dedicated tab to visualize vehicle/fleet data with interactive charts and filters.*
-
-### **3.1. Overview**
-
-- **Summary Cards**:
-  - Total vehicles in fleet.
-  - Total maintenance cost (this year / all time).
-  - Average mileage per vehicle.
-  - Upcoming maintenance tasks (next 30 days).
-
-### **3.2. Vehicle-Specific Statistics**
-
-*Select a vehicle to see its dedicated stats.*
-
-- **Mileage Over Time**:
-  - Line chart: Mileage progression (monthly/yearly).
-- **Maintenance History**:
-  - Bar chart: Number of maintenance tasks per month.
-  - Pie chart: Maintenance types (preventive vs corrective).
-- **Cost Analysis**:
-  - Line chart: Cumulative maintenance cost over time.
-  - Bar chart: Cost by category (oil, tires, repairs, etc.).
-- **Fuel Consumption** (if tracked):
-  - Line chart: Average consumption (L/100km) over time.
-  - Bar chart: Fuel costs per month.
-- **Downtime**:
-  - Calendar view: Days vehicle was in repair.
-  - Bar chart: Downtime per reason (accident, maintenance, etc.).
-
-### **3.3. Fleet-Wide Statistics**
-
-*Aggregate data for all vehicles or filtered groups (e.g., "Delivery Vehicles").*
-
-- **Fleet Composition**:
-  - Pie chart: Distribution by vehicle type (cars, trucks, etc.).
-  - Bar chart: Vehicles by brand/model.
-- **Maintenance Trends**:
-  - Heatmap: Maintenance frequency by vehicle.
-  - Bar chart: Most common maintenance types across the fleet.
-- **Cost Comparison**:
-  - Bar chart: Total maintenance cost per vehicle (sorted high-to-low).
-  - Line chart: Average cost per km for each vehicle.
-- **Usage Statistics**:
-  - Bar chart: Most used vehicles (by mileage or reservation count).
-  - Calendar heatmap: Vehicle usage intensity (days with reservations).
-- **Alerts & Overdue Tasks**:
-  - List of vehicles with overdue maintenance.
-  - Bar chart: Number of overdue tasks per vehicle.
-
-### **3.4. Interactive Features**
-
-- **Filters**:
-  - By vehicle, date range, maintenance type, cost range, etc.
-- **Export**:
-  - Download charts as **PNG/PDF**.
-  - Export raw data as **CSV/Excel**.
-- **Custom Dashboards**:
-  - Save favorite chart configurations.
-  - Share dashboards with other users.
-
----
-
----
-
-## **🛠️ 4. Technical Requirements**
-
-### **4.1. Technology Stack**
-
-- **Framework**: Nextcloud App (PHP + JavaScript/TypeScript).
-- **Frontend**:
-  - **Vue.js** or **React** (integrated with Nextcloud).
-  - **UI/UX**: Follow Nextcloud’s design system (light/dark theme).
-- **Backend**:
-  - PHP (for Nextcloud integration).
-  - **Database**: SQLite or MySQL (Nextcloud-compatible).
-- **Storage**:
-  - Files (manuals, photos) stored in **Nextcloud storage**.
-  - Metadata in the **app’s database**.
-
-### **4.2. Architecture**
-
-- **Modular**:
-  - Clear separation between:
-    - **Business logic** (vehicle/maintenance management).
-    - **Data layer** (database/file access).
-    - **API** (for external integrations).
-- **Extensible**:
-  - Plugin system (e.g., GPS tracking module).
-
-### **4.3. Security**
-
-- **Authentication**: Use Nextcloud’s auth system.
-- **Permissions**: Respect Nextcloud’s **ACL (Access Control Lists)**.
-- **Encryption**:
-  - Sensitive data (VIN, insurance numbers) encrypted in the database.
-  - Files stored with Nextcloud’s encryption (if enabled).
-- **Audit Logs**: Track all actions (who changed what and when).
-
----
-
----
-
-## **📦 5. Development Requirements**
-
-### **5.1. Code Standards**
-
-- **Languages**:
-  - PHP (backend, Nextcloud 20+ compatible). (if possible)
-  - JavaScript/TypeScript (frontend).
-- **Coding Standards**:
-  - **PSR-12** (PHP).
-  - **ESLint/Prettier** (JS/TS).
-- **Comments**:
-  - **PHPDoc** for PHP functions/classes.
-  - **JSDoc** for JavaScript/TypeScript.
-  - Inline comments for complex logic.
-- **Naming Conventions**:
-  - Variables/functions: **camelCase** (JS) or **snake_case** (PHP).
-  - Classes: **PascalCase**.
-  - Constants: **UPPER_SNAKE_CASE**.
-
-### **5.2. Testing**
-
-- **Unit Tests**: PHPUnit (PHP), Jest (JS).
-- **Integration Tests**: Verify interactions with Nextcloud.
-- **End-to-End Tests**: Cypress or Selenium.
-
-### **5.3. Documentation**
-
-- **README.md**:
-  - Installation, configuration, dependencies.
-  - Usage examples.
-  - Screenshots (if possible).
-- **Technical Docs**:
-  - Architecture (UML diagrams if useful).
-  - API: Endpoints, request/response examples.
-  - Database: Schema and relationships.
-- **User Guide**:
-  - Manual in **Markdown** or **PDF** (embedded in the app).
-  - Video tutorials (optional).
-
-### **5.4. Internationalization (i18n)**
-
-- **Translations**:
-  - Language files for **English, French, German, Spanish** (minimum).
-  - Use Nextcloud’s translation system (`$l10n`).
-- **Localization**:
-  - Date/number formatting based on user locale.
-
-### **5.5. Performance**
-
-- **Optimizations**:
-  - Optimized SQL queries (indexes on frequently queried fields).
-  - **Pagination** for lists (e.g., vehicle list).
-  - **Caching** for static data (e.g., vehicle brands list).
-- **Limits**:
-  - Configurable max upload size (default: 50 MB).
-
----
-
----
-
-## **🚀 6. Installation & Deployment**
-
-### **6.1. Prerequisites**
-
-- Nextcloud **25 or higher**.
-- PHP **8.0 or higher**.
-- Database: **MySQL 8.0+** or **SQLite**.
-- Required PHP Extensions:
-  - `pdo_mysql` (or `pdo_sqlite`).
-  - `gd` (for image processing).
-  - `intl` (for internationalization).
-  - `mbstring`.
-
-### **6.2. Installation**
-
-- **Via Nextcloud App Store** (ideal):
-  - Package as a **Nextcloud App** (`.tar.bz2` file).
-- **Manual Installation**:
-  - Copy app folder to `nextcloud/apps/`.
-  - Enable via Nextcloud admin interface.
-
-### **6.3. Configuration**
-
-- `**config.php` File**:
-  - Configurable settings (e.g., max upload size, manual storage path).
-- **Admin Interface**:
-  - Configuration page in Nextcloud settings.
-
----
-
----
-
-## **✅ Roadmap Checklist**
-
-
-### **Phase 1: Core Features**
-
-- **Vehicle Profiles**:
-  - Basic info (license plate, brand, model, etc.).
-  - Document management (manuals, registration).
-  - Photo upload & albums.
-- **Maintenance Management**:
-  - Maintenance scheduling (calendar integration).
-  - Reminders & notifications.
-  - Maintenance history & checklists.
-- **User & Permissions**:
-  - Role-based access (admin, fleet manager, user, guest).
-  - Sharing (vehicles, calendars).
-
-### **Phase 2: Advanced Features**
-
-- **Statistics Dashboard**:
-  - Overview cards (total vehicles, costs, etc.).
-  - Vehicle-specific charts (mileage, maintenance, costs).
-  - Fleet-wide charts (composition, trends, comparisons).
-  - Interactive filters & exports.
-- **Integrations**:
-  - Nextcloud Calendar sync.
-  - OBD API for real-time mileage.
-  - GPS tracking (optional).
-- **Reports**:
-  - Automated PDF reports.
-  - CSV/Excel export.
-
-### **Phase 3: Polish & Deployment**
-
-- **Testing**:
-  - Unit tests (PHPUnit, Jest).
-  - Integration tests.
-  - Manual testing.
-- **Documentation**:
-  - README.md.
-  - Technical docs (API, database).
-  - User guide.
-- **Deployment**:
-  - Package for Nextcloud App Store.
-  - Submit to [Nextcloud Apps](https://apps.nextcloud.com/).
-
----
-
----
-
-## **📝 Notes**
-
-- **Priority**: Focus on **Phase 1** first, then add **Statistics** and **Advanced Features**.
-- **Feedback**: Adjust features based on user testing.
-- **Community**: Consider open-sourcing the app for contributions.
+Each member can choose which maintenance and insurance reminders, issue alerts, booking updates and budget notifications to receive. Set Nextcloud notifications and email separately, with immediate, daily, weekly or off options for each.
+
+## 827,340,196 km on the clock
+
+Glacier is a rescue craft based in Iceland. At that mileage, the workshop wants to know exactly when the last crew replaced the coils. The answer travels with the vehicle, even when the crew changes.
+
+![Glacier’s vehicle record with its odometer reading, location, insurance details and maintenance tabs.](docs/images/vehicle.png)
+
+Each vehicle has its own history, maintenance schedule, photos, documents and costs. Add custom vehicle types, pick an icon and star a photo to use it as the cover. When a vehicle changes hands, mark it as sold and record the sale date to keep its history.
+
+## Inside the workshop
+
+> **COMET-51 · Electrical fault**
+> The cloak hides the saucer but leaves the headlights visible.
+
+Drivers can report an issue as soon as they spot it. The workshop can set a priority, assign a technician to the repair and work through a checklist.
+
+Preventive maintenance can follow a date, an odometer reading or both. Aurora’s regolith filters are due on December 23 or at **385,000,000 km**, whichever comes first. With 598,080 km to spare, the crew can make it to the Moon. Getting back is the problem.
+
+![Maintenance queue with a tractor beam calibration, regolith filter replacement, airlock checks and the cloaking fault.](docs/images/tasks.png)
+
+## Who booked Comet for Christmas Eve?
+
+Luna Ray reserved **Comet** for December 24–25 as a backup for Santa’s sleigh. Dispatch can see the borrower, the booking dates and scheduled maintenance in one calendar. Vehicula blocks overlapping reservations for the same vehicle.
+
+![December calendar showing Luna Ray’s reservations, including Comet on December 24 and 25, alongside workshop appointments.](docs/images/calendar.png)
+
+New bookings default to **Me**. The title is optional. Give dispatchers the **Book for another member** permission to let them reserve a vehicle for someone else in the fleet.
+
+## The cost of keeping cool
+
+Glacier’s superconducting coil rebuild cost **€216,000**. De-icing the landing gear added **€34,800**. That puts one rescue craft **€10,800 over its annual budget**, even though the fleet as a whole has used only 82% of its allowance.
+
+![Fleet spending of €492,000 against a €600,000 annual budget. Glacier is over budget and Aurora is approaching its limit.](docs/images/costs.png)
+
+Budget indicators turn orange at 80% and red at 100%. Members with budget access can opt into threshold alerts. Choose any date range to review costs by vehicle and category. Annual budgets always follow the calendar year.
+
+## Paperwork and photos
+
+Attach invoices, quotes and expense claims to individual expenses. Keep manuals, insurance policies, purchase records and sale documents with the vehicle. Open PDFs and images in full screen or a new tab. Download an older version or restore it while keeping the current one in the history.
+
+<details>
+<summary>See the fleet photo gallery</summary>
+
+![Fleet photo gallery with two saucers on landing gear and two in flight. Stars mark the cover photos.](docs/images/photos.png)
+
+</details>
+
+## Sharing and permissions
+
+At Orbit Services, the **Flight crew** role lets pilots read maintenance records and report faults. They can flag a broken cloaking device without seeing the annual budget or changing anyone’s access.
+
+<img src="docs/images/permissions.png" width="420" alt="Flight crew role: vehicle and maintenance read access and issue creation enabled; fleet management, budget, booking for others and exports disabled.">
+
+- Create multiple fleets and switch between them in the sidebar.
+- Invite an existing user of your Nextcloud instance by email. They accept after signing in.
+- Create custom roles and combine them for each member. Set separate permissions to read, create, edit and delete records in each category.
+- Limit access to selected vehicles. Grant fleet administration, budget access, exports and booking on behalf of others separately.
+
+**Before sending an invitation:** leaving the vehicle selection empty grants access to the whole fleet. Permissions from multiple roles add up. Only trusted members should manage roles and access.
+
+## Reports and exports
+
+Choose a date range or jump straight to the current month or year. The report covers vehicles, costs, expenses, issues and bookings. Include the maintenance list when you need the workshop detail.
+
+| What to export | Available formats |
+| --- | --- |
+| Report for a selected period | PDF, CSV, XLSX, ODS |
+| Costs and expenses | CSV, XLSX, ODS |
+| One or more vehicles | CSV, XLSX, ODS, HTML, JSON |
+
+Vehicle exports can include current photos and documents in a ZIP archive. CSV exports bundle the tables as separate files.
+
+## Installation
+
+Use **Nextcloud 31–35** with a PHP version supported by your Nextcloud release (at least PHP 8.1; PHP 8.3–8.5 for Nextcloud 35). Vehicula follows the account language by default; each user can choose a language under **Settings → Interface language**. The manual package includes prebuilt JavaScript and CSS. App Store releases require a code signature.
+
+1. Download and extract the packaged Vehicula release for your server.
+2. Place the `vehicula` folder in your instance’s app directory, usually `custom_apps/`. Check that it contains `vehicula/appinfo/info.xml` relative to the app directory.
+3. Enable **Vehicula** in Nextcloud’s Apps menu.
+4. Open Vehicula and create your first fleet or accept an invitation.
+
+**Upgrading?** Back up your instance, disable Vehicula, replace the entire `vehicula` directory and enable the app again. Run `php occ upgrade` as the web server user from the Nextcloud root if prompted. When upgrading from 1.0.0, existing Nextcloud administrators become members of the migrated fleet. They do not automatically join newly created private fleets.
+
+The upload limit is **200 MB per file**, subject to server settings. Configure Nextcloud background jobs (cron recommended) for reminders and your instance’s mail service for email delivery.
+
+## Contributing
+
+Found a bug or missing a feature? [Open an issue](https://github.com/VanmasFr/Vehicula-Nextcloud/issues) with your Nextcloud and Vehicula versions, what you tried and what you expected. Please remove private fleet data from screenshots and logs.
+
+Documentation improvements and testing are welcome. Check the [roadmap](ROADMAP.md) and discuss larger changes in an issue before starting work so contributors can coordinate.
+
+## Support Vehicula
+
+If Vehicula saves you a few trips to the hangar, you can support development through [GitHub Sponsors](https://github.com/sponsors/VanmasFr), [PayPal](https://paypal.me/VanmasFR) or [Liberapay](https://liberapay.com/Vanmas/donate).
+
+## License
+
+[GNU AGPL version 3 or later](https://www.gnu.org/licenses/agpl-3.0.en.html)

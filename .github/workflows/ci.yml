@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vehicula
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vehicula/package-lock.json
+      - run: npm ci
+      - run: npm run l10n:check
+      - run: npm run build
+      - run: npm test
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run release -- --output /tmp/vehicula-ci.tar.gz
+      - run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('appinfo/info.xml')"

@@ -1,33 +1,25 @@
 {
   "name": "vehicula",
-  "version": "1.0.0",
+  "version": "1.2.0",
+  "private": true,
   "license": "AGPL-3.0-or-later",
-  "type": "module",
   "scripts": {
-    "build": "vite build",
-    "dev": "vite --mode development build",
-    "lint": "eslint src",
-    "stylelint": "stylelint src/**/*.vue src/**/*.scss src/**/*.css",
-    "watch": "vite --mode development build --watch"
+    "l10n": "node scripts/sync-l10n.mjs",
+    "l10n:check": "node scripts/sync-l10n.mjs --check",
+    "build": "node scripts/sync-l10n.mjs && node build.mjs",
+    "test": "node scripts/test-export.mjs && node scripts/validate-release.mjs",
+    "release": "node scripts/package-release.mjs"
   },
-  "browserslist": [
-    "extends @nextcloud/browserslist-config"
-  ],
   "dependencies": {
-    "@nextcloud/vue": "^9.3.1",
-    "vue": "^3.5.25"
-  },
-  "devDependencies": {
-    "@nextcloud/browserslist-config": "^3.1.2",
-    "@nextcloud/eslint-config": "^8.4.2",
-    "@nextcloud/stylelint-config": "^3.1.1",
-    "@nextcloud/vite-config": "^2.5.2",
-    "@vue/tsconfig": "^0.8.1",
-    "typescript": "^5.9.3",
-    "vite": "^7.2.7"
-  },
-  "engines": {
-    "node": "^24.0.0",
-    "npm": "^11.3.0"
+    "@nextcloud/axios": "^2.6.0",
+    "@nextcloud/router": "^3.2.0",
+    "@vue/compiler-sfc": "^3.5.47",
+    "esbuild": "^0.28.2",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "jszip": "^3.10.2",
+    "lucide-vue-next": "^0.542.0",
+    "vue": "^3.5.47",
+    "xlsx": "file:vendor/xlsx-0.20.3.tgz"
   }
 }

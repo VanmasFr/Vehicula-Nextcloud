@@ -1,34 +1,53 @@
 <?xml version="1.0"?>
-<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	  xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>vehicula</id>
 	<name>Vehicula</name>
-	<summary>Vehicula is a Nextcloud app designed to help individuals and organizations track, manage, and maintain their vehicles with ease.</summary>
-	<description>A Nextcloud app designed to track vehicle maintenance, usage, and documentation for personal or professional use. Key features include:
-
-- Centralized user manuals (auto/manual upload, preview in Nextcloud).
-- Photo management (before/after repairs, damage tracking).
-- Calendar integration (maintenance reminders, vehicle reservations).
-- Collaboration (share access with internal/external users).
-- Statistics dashboard (visual analytics for vehicles and fleets).</description>
-	<version>1.0.0</version>
+	<summary>Fleet and maintenance management</summary>
+	<summary lang="fr">Gestion de flotte et des entretiens</summary>
+	<summary lang="de">Flotten- und Wartungsverwaltung</summary>
+	<description>Track vehicles, maintenance, incidents, documents, reservations and costs. Create multiple private fleets and invite existing Nextcloud accounts with configurable roles.</description>
+	<description lang="fr">Suivez véhicules, entretiens, incidents, documents, réservations et dépenses. Créez plusieurs flottes privées et invitez des comptes Nextcloud existants avec des rôles personnalisables.</description>
+	<description lang="de">Verwalte Fahrzeuge, Wartungen, Meldungen, Dokumente, Reservierungen und Kosten. Erstelle private Flotten und lade bestehende Nextcloud-Konten mit konfigurierbaren Rollen ein.</description>
+	<version>1.2.0</version>
 	<licence>AGPL-3.0-or-later</licence>
-	<author mail="vzokkzynj@mozmail.com" homepage="">Jonathan Berthet</author>
+	<author mail="vanmas@ecomail.fr" homepage="https://github.com/VanmasFr">Vanmas</author>
 	<namespace>Vehicula</namespace>
-	<category>monitoring</category>
+	<documentation>
+		<user>https://github.com/VanmasFr/Vehicula-Nextcloud#readme</user>
+		<admin>https://github.com/VanmasFr/Vehicula-Nextcloud/blob/main/vehicula/README.md</admin>
+		<developer>https://github.com/VanmasFr/Vehicula-Nextcloud/blob/main/CONTRIBUTING.md</developer>
+	</documentation>
 	<category>organization</category>
-	<category>tools</category>
-	<bugs>https://github.com/jonathan-berthet/Vehicula-Nextcloud/issues</bugs>
+	<website>https://github.com/VanmasFr/Vehicula-Nextcloud</website>
+	<discussion>https://github.com/VanmasFr/Vehicula-Nextcloud/issues</discussion>
+	<bugs>https://github.com/VanmasFr/Vehicula-Nextcloud/issues</bugs>
+	<repository type="git">https://github.com/VanmasFr/Vehicula-Nextcloud</repository>
+	<screenshot>https://raw.githubusercontent.com/VanmasFr/Vehicula-Nextcloud/main/docs/images/vehicles.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/VanmasFr/Vehicula-Nextcloud/main/docs/images/dashboard.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/VanmasFr/Vehicula-Nextcloud/main/docs/images/costs.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/VanmasFr/Vehicula-Nextcloud/main/docs/images/calendar.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/VanmasFr/Vehicula-Nextcloud/main/docs/images/permissions.png</screenshot>
+	<donation type="other" title="GitHub Sponsors">https://github.com/sponsors/VanmasFr</donation>
+	<donation type="paypal" title="PayPal">https://paypal.me/VanmasFR</donation>
+	<donation type="other" title="Liberapay">https://liberapay.com/Vanmas/donate</donation>
 	<dependencies>
-		<nextcloud min-version="31" max-version="32"/>
+		<php min-version="8.1"/>
+		<nextcloud min-version="31" max-version="35"/>
 	</dependencies>
+	<background-jobs>
+		<job>OCA\Vehicula\BackgroundJob\Reminders</job>
+	</background-jobs>
+	<repair-steps>
+		<install>
+			<step>OCA\Vehicula\Migration\Initialize</step>
+		</install>
+	</repair-steps>
 	<navigations>
 		<navigation>
-			<id>vehicula</id>
 			<name>Vehicula</name>
 			<route>vehicula.page.index</route>
 			<icon>app.svg</icon>
-			<type>link</type>
+			<order>45</order>
 		</navigation>
 	</navigations>
 </info>
